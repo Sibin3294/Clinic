@@ -2,9 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { Enquiry } from '../../../core/clinic.models';
 import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
+import { TPipe } from '../../../core/t.pipe';
 
 @Component({
   selector: 'app-enquiries-admin',
+  imports: [TPipe],
   templateUrl: './enquiries-admin.html',
   styleUrl: '../admin.scss',
 })

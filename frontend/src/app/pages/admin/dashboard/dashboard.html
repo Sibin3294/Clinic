@@ -2,35 +2,37 @@
   <header class="dash-hero">
     <div>
       <p class="dash-kicker">{{ today }}</p>
-      <h1>Welcome back{{ admin()?.name ? ', ' + admin()!.name.split(' ')[0] : '' }}</h1>
-      <p class="lede">A live snapshot of clinic content and enquiries.</p>
+      <h1>
+        {{ 'admin.welcomeBackName' | t }}{{ admin()?.name ? ', ' + admin()!.name.split(' ')[0] : '' }}
+      </h1>
+      <p class="lede">{{ 'admin.dashLede' | t }}</p>
     </div>
-    <a class="dash-site-link" routerLink="/" target="_blank" rel="noopener">Open public site</a>
+    <a class="dash-site-link" routerLink="/" target="_blank" rel="noopener">{{ 'admin.openPublic' | t }}</a>
   </header>
 
   @if (loading()) {
-    <p class="admin-msg">Loading dashboard…</p>
+    <p class="admin-msg">{{ 'admin.loadingDash' | t }}</p>
   } @else {
     <section class="dash-stats" aria-label="Key metrics">
       <a class="dash-stat" routerLink="/admin/banners">
-        <span class="dash-stat-label">Banners</span>
+        <span class="dash-stat-label">{{ 'admin.banners' | t }}</span>
         <strong>{{ stats().banners }}</strong>
-        <span class="dash-stat-meta">{{ stats().bannersActive }} active on the home page</span>
+        <span class="dash-stat-meta">{{ stats().bannersActive }} {{ 'admin.activeHome' | t }}</span>
       </a>
       <a class="dash-stat tone-gold" routerLink="/admin/doctors">
-        <span class="dash-stat-label">Doctors</span>
+        <span class="dash-stat-label">{{ 'admin.doctors' | t }}</span>
         <strong>{{ stats().doctors }}</strong>
-        <span class="dash-stat-meta">{{ stats().doctorsActive }} visible to visitors</span>
+        <span class="dash-stat-meta">{{ stats().doctorsActive }} {{ 'admin.visibleVisitors' | t }}</span>
       </a>
       <a class="dash-stat tone-clay" routerLink="/admin/services">
-        <span class="dash-stat-label">Services</span>
+        <span class="dash-stat-label">{{ 'admin.services' | t }}</span>
         <strong>{{ stats().services }}</strong>
-        <span class="dash-stat-meta">{{ stats().servicesActive }} published</span>
+        <span class="dash-stat-meta">{{ stats().servicesActive }} {{ 'admin.published' | t }}</span>
       </a>
       <a class="dash-stat tone-ink" routerLink="/admin/enquiries">
-        <span class="dash-stat-label">Enquiries</span>
+        <span class="dash-stat-label">{{ 'admin.enquiries' | t }}</span>
         <strong>{{ stats().enquiries }}</strong>
-        <span class="dash-stat-meta">{{ stats().enquiriesNew }} waiting for a reply</span>
+        <span class="dash-stat-meta">{{ stats().enquiriesNew }} {{ 'admin.waitingReply' | t }}</span>
       </a>
     </section>
 
@@ -39,8 +41,8 @@
         @if (hasSpecialtyChart()) {
           <article class="dash-panel">
             <div class="dash-panel-head">
-              <h2>Doctors by specialty</h2>
-              <p>How the consultant list is split today</p>
+              <h2>{{ 'admin.doctorsBySpecialty' | t }}</h2>
+              <p>{{ 'admin.doctorsBySpecialtyLede' | t }}</p>
             </div>
             <div class="dash-chart-wrap">
               <canvas #specialtyChart aria-label="Pie chart of doctors by specialty"></canvas>
@@ -51,8 +53,8 @@
         @if (hasEnquiryChart()) {
           <article class="dash-panel">
             <div class="dash-panel-head">
-              <h2>Enquiry status</h2>
-              <p>New, contacted, and closed messages</p>
+              <h2>{{ 'admin.enquiryStatus' | t }}</h2>
+              <p>{{ 'admin.enquiryStatusLede' | t }}</p>
             </div>
             <div class="dash-chart-wrap">
               <canvas #enquiryChart aria-label="Pie chart of enquiry statuses"></canvas>
@@ -66,20 +68,20 @@
       <article class="dash-panel">
         <div class="dash-panel-head row">
           <div>
-            <h2>Recent enquiries</h2>
-            <p>Latest messages from the contact form</p>
+            <h2>{{ 'admin.recentEnquiries' | t }}</h2>
+            <p>{{ 'admin.recentEnquiriesLede' | t }}</p>
           </div>
-          <a routerLink="/admin/enquiries">View all</a>
+          <a routerLink="/admin/enquiries">{{ 'admin.viewAll' | t }}</a>
         </div>
 
         <div class="dash-table-wrap">
           <table class="admin-table dash-table">
             <thead>
               <tr>
-                <th>Reference</th>
-                <th>Name</th>
-                <th>Department</th>
-                <th>Status</th>
+                <th>{{ 'admin.reference' | t }}</th>
+                <th>{{ 'admin.name' | t }}</th>
+                <th>{{ 'admin.department' | t }}</th>
+                <th>{{ 'admin.status' | t }}</th>
               </tr>
             </thead>
             <tbody>
@@ -99,7 +101,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="4">No enquiries yet. New ones will appear here.</td>
+                  <td colspan="4">{{ 'admin.noEnquiriesYet' | t }}</td>
                 </tr>
               }
             </tbody>

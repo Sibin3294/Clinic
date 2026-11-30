@@ -3,10 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClinicService } from '../../../core/clinic.models';
 import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
+import { TPipe } from '../../../core/t.pipe';
 
 @Component({
   selector: 'app-services-admin',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TPipe],
   templateUrl: './services-admin.html',
   styleUrl: '../admin.scss',
 })

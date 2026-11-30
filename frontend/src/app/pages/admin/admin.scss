@@ -155,6 +155,19 @@
   box-shadow: inset 3px 0 0 var(--gold-soft);
 }
 
+.admin-lang-switch {
+  justify-self: start;
+  border-color: rgba(255, 253, 248, 0.28);
+  background: rgba(255, 253, 248, 0.1);
+  color: #f4efe6;
+  box-shadow: none;
+}
+
+.admin-lang-switch:hover {
+  border-color: rgba(255, 253, 248, 0.5);
+  background: rgba(255, 253, 248, 0.18);
+}
+
 .admin-nav-foot {
   margin-top: auto;
   display: grid;

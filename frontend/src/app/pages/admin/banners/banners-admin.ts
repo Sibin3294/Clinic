@@ -4,10 +4,11 @@ import { Banner } from '../../../core/clinic.models';
 import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
 import { MediaUrlPipe } from '../../../core/media-url.pipe';
+import { TPipe } from '../../../core/t.pipe';
 
 @Component({
   selector: 'app-banners-admin',
-  imports: [ReactiveFormsModule, MediaUrlPipe],
+  imports: [ReactiveFormsModule, MediaUrlPipe, TPipe],
   templateUrl: './banners-admin.html',
   styleUrl: '../admin.scss',
 })

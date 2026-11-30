@@ -1,24 +1,24 @@
 <div class="admin-page">
   <header class="admin-page-head">
-    <h1>Doctors</h1>
-    <p class="lede">Add, edit, or remove consultants shown on the public site.</p>
+    <h1>{{ 'admin.doctorsTitle' | t }}</h1>
+    <p class="lede">{{ 'admin.doctorsLede' | t }}</p>
   </header>
 
   <div class="admin-toolbar">
-    <button type="button" class="btn-add" (click)="startCreate()">Add doctor</button>
+    <button type="button" class="btn-add" (click)="startCreate()">{{ 'admin.addDoctor' | t }}</button>
   </div>
 
   <div class="admin-table-wrap">
     <table class="admin-table">
       <thead>
         <tr>
-          <th>Photo</th>
-          <th>Name</th>
-          <th>Specialty</th>
-          <th>Days / Hours</th>
-          <th>Phone</th>
-          <th>Active</th>
-          <th>Actions</th>
+          <th>{{ 'admin.photo' | t }}</th>
+          <th>{{ 'admin.name' | t }}</th>
+          <th>{{ 'admin.specialty' | t }}</th>
+          <th>{{ 'admin.daysHours' | t }}</th>
+          <th>{{ 'admin.phone' | t }}</th>
+          <th>{{ 'admin.active' | t }}</th>
+          <th>{{ 'admin.actions' | t }}</th>
         </tr>
       </thead>
       <tbody>
@@ -48,12 +48,12 @@
             <td>{{ item.appointmentPhone || '—' }}</td>
             <td>
               <span class="admin-badge" [class.is-on]="item.active !== false" [class.is-off]="item.active === false">
-                {{ item.active === false ? 'Hidden' : 'Active' }}
+                {{ item.active === false ? ('admin.hidden' | t) : ('admin.active' | t) }}
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-edit" (click)="startEdit(item)">Edit</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">Delete</button>
+              <button type="button" class="btn-edit" (click)="startEdit(item)">{{ 'admin.edit' | t }}</button>
+              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
             </td>
           </tr>
         }
@@ -68,12 +68,12 @@
       class="admin-modal"
       role="dialog"
       aria-modal="true"
-      [attr.aria-label]="editingId() ? 'Edit doctor' : 'New doctor'"
+      [attr.aria-label]="editingId() ? ('admin.editDoctor' | t) : ('admin.newDoctor' | t)"
       (click)="$event.stopPropagation()"
     >
       <div class="admin-modal-head">
-        <h2>{{ editingId() ? 'Edit doctor' : 'New doctor' }}</h2>
-        <button type="button" class="admin-modal-close" (click)="closeForm()" aria-label="Close">×</button>
+        <h2>{{ editingId() ? ('admin.editDoctor' | t) : ('admin.newDoctor' | t) }}</h2>
+        <button type="button" class="admin-modal-close" (click)="closeForm()" [attr.aria-label]="'admin.close' | t">×</button>
       </div>
 
       @if (formError()) {
@@ -101,8 +101,8 @@
         </div>
 
         <div class="grid">
-          <label>Name <input formControlName="name" placeholder="Dr. …" /></label>
-          <label>Specialty <input formControlName="specialty" /></label>
+          <label>{{ 'admin.name' | t }} <input formControlName="name" placeholder="Dr. …" /></label>
+          <label>{{ 'admin.specialty' | t }} <input formControlName="specialty" /></label>
           <label>Qualifications <input formControlName="credentials" placeholder="MBBS, MD…" /></label>
           <label>Years of experience <input type="number" formControlName="years" min="0" /></label>
           <label>Consultation days <input formControlName="days" placeholder="Mon – Sat" /></label>
@@ -117,17 +117,17 @@
               }
             </select>
           </label>
-          <label>Order <input type="number" formControlName="order" /></label>
+          <label>{{ 'admin.order' | t }} <input type="number" formControlName="order" /></label>
           <label>Focus (comma separated) <input formControlName="focus" /></label>
           <label class="checkbox">
-            <span>Active on public site</span>
+            <span>{{ 'admin.activeOnSite' | t }}</span>
             <input type="checkbox" formControlName="active" />
           </label>
         </div>
         <label>Bio <textarea formControlName="bio"></textarea></label>
         <div class="admin-actions">
-          <button type="button" class="btn-muted" (click)="closeForm()">Cancel</button>
-          <button type="submit" class="btn-save" [disabled]="uploading()">Save doctor</button>
+          <button type="button" class="btn-muted" (click)="closeForm()">{{ 'admin.cancel' | t }}</button>
+          <button type="submit" class="btn-save" [disabled]="uploading()">{{ 'admin.saveDoctor' | t }}</button>
         </div>
       </form>
     </div>

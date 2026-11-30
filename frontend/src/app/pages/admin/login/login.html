@@ -12,20 +12,28 @@
         </svg>
       </span>
       <div>
-        <strong>Mithra Clinic</strong>
-        <span>Admin desk</span>
+        <strong>{{ 'admin.brand' | t }}</strong>
+        <span>{{ 'admin.desk' | t }}</span>
       </div>
+      <button
+        type="button"
+        class="lang-switch login-lang-switch"
+        (click)="toggleLanguage()"
+        [attr.aria-label]="'lang.switchAria' | t"
+      >
+        {{ 'lang.switch' | t }}
+      </button>
     </div>
 
-    <h1>Admin login</h1>
-    <p>Manage banners, doctors, services, and enquiries.</p>
+    <h1>{{ 'admin.loginTitle' | t }}</h1>
+    <p>{{ 'admin.loginLede' | t }}</p>
 
     <label>
-      Email
+      {{ 'admin.email' | t }}
       <input type="email" formControlName="email" autocomplete="username" />
     </label>
     <label>
-      Password
+      {{ 'admin.password' | t }}
       <div class="password-field">
         <input
           [type]="showPassword() ? 'text' : 'password'"
@@ -37,14 +45,14 @@
           class="password-toggle"
           (click)="showPassword.set(!showPassword())"
           [attr.aria-pressed]="showPassword()"
-          [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+          [attr.aria-label]="showPassword() ? ('admin.hidePassword' | t) : ('admin.showPassword' | t)"
         >
-          {{ showPassword() ? 'Hide' : 'Show' }}
+          {{ showPassword() ? ('admin.hidePassword' | t) : ('admin.showPassword' | t) }}
         </button>
       </div>
     </label>
     <button type="submit" class="login-submit" [disabled]="loading()">
-      {{ loading() ? 'Signing in…' : 'Sign in' }}
+      {{ loading() ? ('admin.signingIn' | t) : ('admin.signIn' | t) }}
     </button>
   </form>
 </div>

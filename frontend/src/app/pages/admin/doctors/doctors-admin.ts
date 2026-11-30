@@ -5,10 +5,11 @@ import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm
 import { ContentService } from '../../../core/content.service';
 import { DOCTOR_PLACEHOLDER } from '../../../core/doctor-placeholder';
 import { MediaUrlPipe } from '../../../core/media-url.pipe';
+import { TPipe } from '../../../core/t.pipe';
 
 @Component({
   selector: 'app-doctors-admin',
-  imports: [ReactiveFormsModule, MediaUrlPipe],
+  imports: [ReactiveFormsModule, MediaUrlPipe, TPipe],
   templateUrl: './doctors-admin.html',
   styleUrl: '../admin.scss',
 })

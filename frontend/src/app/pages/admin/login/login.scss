@@ -68,6 +68,16 @@
     font-size: 0.82rem;
     color: var(--ink-soft);
   }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.login-lang-switch {
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .login-mark {

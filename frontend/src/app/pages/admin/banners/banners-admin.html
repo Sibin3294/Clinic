@@ -1,23 +1,23 @@
 <div class="admin-page">
   <header class="admin-page-head">
-    <h1>Banners</h1>
-    <p class="lede">Upload an image for the home slideshow, or keep an existing path/URL.</p>
+    <h1>{{ 'admin.bannersTitle' | t }}</h1>
+    <p class="lede">{{ 'admin.bannersLede' | t }}</p>
   </header>
 
   <div class="admin-toolbar">
-    <button type="button" class="btn-add" (click)="startCreate()">Add banner</button>
+    <button type="button" class="btn-add" (click)="startCreate()">{{ 'admin.addBanner' | t }}</button>
   </div>
 
   <div class="admin-table-wrap">
     <table class="admin-table">
       <thead>
         <tr>
-          <th>Preview</th>
-          <th>Label</th>
-          <th>Image</th>
-          <th>Order</th>
-          <th>Active</th>
-          <th>Actions</th>
+          <th>{{ 'admin.preview' | t }}</th>
+          <th>{{ 'admin.label' | t }}</th>
+          <th>{{ 'admin.image' | t }}</th>
+          <th>{{ 'admin.order' | t }}</th>
+          <th>{{ 'admin.active' | t }}</th>
+          <th>{{ 'admin.actions' | t }}</th>
         </tr>
       </thead>
       <tbody>
@@ -31,12 +31,12 @@
             <td>{{ item.order }}</td>
             <td>
               <span class="admin-badge" [class.is-on]="item.active" [class.is-off]="!item.active">
-                {{ item.active ? 'Active' : 'Hidden' }}
+                {{ item.active ? ('admin.active' | t) : ('admin.hidden' | t) }}
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-edit" (click)="startEdit(item)">Edit</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">Delete</button>
+              <button type="button" class="btn-edit" (click)="startEdit(item)">{{ 'admin.edit' | t }}</button>
+              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
             </td>
           </tr>
         }
@@ -51,12 +51,12 @@
       class="admin-modal"
       role="dialog"
       aria-modal="true"
-      [attr.aria-label]="editingId() ? 'Edit banner' : 'New banner'"
+      [attr.aria-label]="editingId() ? ('admin.editBanner' | t) : ('admin.newBanner' | t)"
       (click)="$event.stopPropagation()"
     >
       <div class="admin-modal-head">
-        <h2>{{ editingId() ? 'Edit banner' : 'New banner' }}</h2>
-        <button type="button" class="admin-modal-close" (click)="closeForm()" aria-label="Close">×</button>
+        <h2>{{ editingId() ? ('admin.editBanner' | t) : ('admin.newBanner' | t) }}</h2>
+        <button type="button" class="admin-modal-close" (click)="closeForm()" [attr.aria-label]="'admin.close' | t">×</button>
       </div>
 
       @if (formError()) {
@@ -65,10 +65,10 @@
 
       <form class="admin-form" [formGroup]="form" (ngSubmit)="save()">
         <div class="grid">
-          <label>Label <input formControlName="label" /></label>
-          <label>Order <input type="number" formControlName="order" /></label>
+          <label>{{ 'admin.label' | t }} <input formControlName="label" /></label>
+          <label>{{ 'admin.order' | t }} <input type="number" formControlName="order" /></label>
           <label class="checkbox">
-            <span>Active on home page</span>
+            <span>{{ 'admin.activeOnHome' | t }}</span>
             <input type="checkbox" formControlName="active" />
           </label>
         </div>
@@ -96,8 +96,8 @@
         </label>
         <label>Alt text <textarea formControlName="alt"></textarea></label>
         <div class="admin-actions">
-          <button type="button" class="btn-muted" (click)="closeForm()">Cancel</button>
-          <button type="submit" class="btn-save" [disabled]="uploading()">Save banner</button>
+          <button type="button" class="btn-muted" (click)="closeForm()">{{ 'admin.cancel' | t }}</button>
+          <button type="submit" class="btn-save" [disabled]="uploading()">{{ 'admin.saveBanner' | t }}</button>
         </div>
       </form>
     </div>

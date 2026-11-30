@@ -2,8 +2,8 @@
   <aside class="admin-nav">
     <div class="admin-nav-bar">
       <div class="admin-brand">
-        <strong>Mithra Clinic</strong>
-        <span>Admin desk</span>
+        <strong>{{ 'admin.brand' | t }}</strong>
+        <span>{{ 'admin.desk' | t }}</span>
       </div>
       <button
         type="button"
@@ -12,7 +12,7 @@
         [attr.aria-expanded]="menuOpen()"
         aria-controls="admin-nav-panel"
       >
-        <span class="sr-only">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+        <span class="sr-only">{{ menuOpen() ? ('admin.closeMenu' | t) : ('admin.openMenu' | t) }}</span>
         <span class="admin-menu-toggle-icon" [class.is-open]="menuOpen()" aria-hidden="true"></span>
       </button>
     </div>
@@ -20,7 +20,7 @@
     <button
       type="button"
       class="admin-nav-backdrop"
-      aria-label="Close menu"
+      [attr.aria-label]="'admin.closeMenu' | t"
       (click)="closeMenu()"
       [hidden]="!menuOpen()"
     ></button>
@@ -32,23 +32,31 @@
           routerLinkActive="is-active"
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="closeMenu()"
-          >Dashboard</a
+          >{{ 'admin.dashboard' | t }}</a
         >
-        <a routerLink="/admin/banners" routerLinkActive="is-active" (click)="closeMenu()">Banners</a>
-        <a routerLink="/admin/doctors" routerLinkActive="is-active" (click)="closeMenu()">Doctors</a>
-        <a routerLink="/admin/services" routerLinkActive="is-active" (click)="closeMenu()">Services</a>
-        <a routerLink="/admin/clinic" routerLinkActive="is-active" (click)="closeMenu()">Clinic profile</a>
-        <a routerLink="/admin/enquiries" routerLinkActive="is-active" (click)="closeMenu()">Enquiries</a>
+        <a routerLink="/admin/banners" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.banners' | t }}</a>
+        <a routerLink="/admin/doctors" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.doctors' | t }}</a>
+        <a routerLink="/admin/services" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.services' | t }}</a>
+        <a routerLink="/admin/clinic" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.clinic' | t }}</a>
+        <a routerLink="/admin/enquiries" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.enquiries' | t }}</a>
       </nav>
       <div class="admin-nav-foot">
+        <button
+          type="button"
+          class="lang-switch admin-lang-switch"
+          (click)="toggleLanguage()"
+          [attr.aria-label]="'lang.switchAria' | t"
+        >
+          {{ 'lang.switch' | t }}
+        </button>
         <p>{{ admin()?.email }}</p>
-        <a routerLink="/" (click)="closeMenu()">View site</a>
-        <button type="button" class="btn-logout" (click)="logout()">Log out</button>
+        <a routerLink="/" (click)="closeMenu()">{{ 'admin.viewSite' | t }}</a>
+        <button type="button" class="btn-logout" (click)="logout()">{{ 'admin.logout' | t }}</button>
       </div>
     </div>
   </aside>
 
-  <section class="admin-body">
+  <main class="admin-main">
     <router-outlet />
-  </section>
+  </main>
 </div>

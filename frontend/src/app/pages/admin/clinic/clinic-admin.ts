@@ -5,10 +5,11 @@ import { API_BASE } from '../../../core/api.config';
 import { ClinicProfile } from '../../../core/clinic.models';
 import { notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
+import { TPipe } from '../../../core/t.pipe';
 
 @Component({
   selector: 'app-clinic-admin',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TPipe],
   templateUrl: './clinic-admin.html',
   styleUrl: '../admin.scss',
 })

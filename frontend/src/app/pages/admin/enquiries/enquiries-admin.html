@@ -1,19 +1,19 @@
 <div class="admin-page">
   <header class="admin-page-head">
-    <h1>Enquiries</h1>
-    <p class="lede">Messages submitted from the public contact form.</p>
+    <h1>{{ 'admin.enquiriesTitle' | t }}</h1>
+    <p class="lede">{{ 'admin.enquiriesLede' | t }}</p>
   </header>
 
   <div class="admin-table-wrap">
     <table class="admin-table">
       <thead>
         <tr>
-          <th>Enquiry</th>
-          <th>Name</th>
-          <th>Department</th>
-          <th>Preferred day</th>
-          <th>Status</th>
-          <th>Actions</th>
+          <th>{{ 'admin.enquiry' | t }}</th>
+          <th>{{ 'admin.name' | t }}</th>
+          <th>{{ 'admin.department' | t }}</th>
+          <th>{{ 'admin.preferredDay' | t }}</th>
+          <th>{{ 'admin.status' | t }}</th>
+          <th>{{ 'admin.actions' | t }}</th>
         </tr>
       </thead>
       <tbody>
@@ -40,14 +40,18 @@
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-info" (click)="setStatus(item, 'contacted')">Mark contacted</button>
-              <button type="button" class="btn-muted" (click)="setStatus(item, 'closed')">Close</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">Delete</button>
+              <button type="button" class="btn-info" (click)="setStatus(item, 'contacted')">
+                {{ 'admin.markContacted' | t }}
+              </button>
+              <button type="button" class="btn-muted" (click)="setStatus(item, 'closed')">
+                {{ 'admin.close' | t }}
+              </button>
+              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
             </td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="6">No enquiries yet.</td>
+            <td colspan="6">{{ 'admin.noEnquiries' | t }}</td>
           </tr>
         }
       </tbody>

@@ -13,6 +13,7 @@ import { forkJoin } from 'rxjs';
 import { AuthService } from '../../../core/auth.service';
 import { Banner, ClinicService, Doctor, Enquiry } from '../../../core/clinic.models';
 import { ContentService } from '../../../core/content.service';
+import { TPipe } from '../../../core/t.pipe';
 
 interface DashboardStats {
   banners: number;
@@ -27,7 +28,7 @@ interface DashboardStats {
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [RouterLink],
+  imports: [RouterLink, TPipe],
   templateUrl: './dashboard.html',
   styleUrls: ['../admin.scss', './dashboard.scss'],
 })

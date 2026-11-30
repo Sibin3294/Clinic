@@ -1,22 +1,22 @@
 <div class="admin-page">
   <header class="admin-page-head">
-    <h1>Services</h1>
-    <p class="lede">Clinic services listed on the public services page and home page.</p>
+    <h1>{{ 'admin.servicesTitle' | t }}</h1>
+    <p class="lede">{{ 'admin.servicesLede' | t }}</p>
   </header>
 
   <div class="admin-toolbar">
-    <button type="button" class="btn-add" (click)="startCreate()">Add service</button>
+    <button type="button" class="btn-add" (click)="startCreate()">{{ 'admin.addService' | t }}</button>
   </div>
 
   <div class="admin-table-wrap">
     <table class="admin-table">
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Department</th>
-          <th>Duration</th>
-          <th>Active</th>
-          <th>Actions</th>
+          <th>{{ 'admin.name' | t }}</th>
+          <th>{{ 'admin.department' | t }}</th>
+          <th>{{ 'admin.duration' | t }}</th>
+          <th>{{ 'admin.active' | t }}</th>
+          <th>{{ 'admin.actions' | t }}</th>
         </tr>
       </thead>
       <tbody>
@@ -27,12 +27,12 @@
             <td>{{ item.duration }}</td>
             <td>
               <span class="admin-badge" [class.is-on]="item.active !== false" [class.is-off]="item.active === false">
-                {{ item.active === false ? 'Hidden' : 'Active' }}
+                {{ item.active === false ? ('admin.hidden' | t) : ('admin.active' | t) }}
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-edit" (click)="startEdit(item)">Edit</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">Delete</button>
+              <button type="button" class="btn-edit" (click)="startEdit(item)">{{ 'admin.edit' | t }}</button>
+              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
             </td>
           </tr>
         }
@@ -47,12 +47,12 @@
       class="admin-modal"
       role="dialog"
       aria-modal="true"
-      [attr.aria-label]="editingId() ? 'Edit service' : 'New service'"
+      [attr.aria-label]="editingId() ? ('admin.editService' | t) : ('admin.newService' | t)"
       (click)="$event.stopPropagation()"
     >
       <div class="admin-modal-head">
-        <h2>{{ editingId() ? 'Edit service' : 'New service' }}</h2>
-        <button type="button" class="admin-modal-close" (click)="closeForm()" aria-label="Close">×</button>
+        <h2>{{ editingId() ? ('admin.editService' | t) : ('admin.newService' | t) }}</h2>
+        <button type="button" class="admin-modal-close" (click)="closeForm()" [attr.aria-label]="'admin.close' | t">×</button>
       </div>
 
       @if (formError()) {
@@ -61,12 +61,12 @@
 
       <form class="admin-form" [formGroup]="form" (ngSubmit)="save()">
         <div class="grid">
-          <label>Name <input formControlName="name" /></label>
-          <label>Department <input formControlName="department" /></label>
-          <label>Duration <input formControlName="duration" /></label>
-          <label>Order <input type="number" formControlName="order" /></label>
+          <label>{{ 'admin.name' | t }} <input formControlName="name" /></label>
+          <label>{{ 'admin.department' | t }} <input formControlName="department" /></label>
+          <label>{{ 'admin.duration' | t }} <input formControlName="duration" /></label>
+          <label>{{ 'admin.order' | t }} <input type="number" formControlName="order" /></label>
           <label class="checkbox">
-            <span>Active on public site</span>
+            <span>{{ 'admin.activeOnSite' | t }}</span>
             <input type="checkbox" formControlName="active" />
           </label>
         </div>
@@ -74,8 +74,8 @@
         <label>Includes (one per line) <textarea formControlName="includes"></textarea></label>
         <label>Suited for <textarea formControlName="suitedFor"></textarea></label>
         <div class="admin-actions">
-          <button type="button" class="btn-muted" (click)="closeForm()">Cancel</button>
-          <button type="submit" class="btn-save">Save service</button>
+          <button type="button" class="btn-muted" (click)="closeForm()">{{ 'admin.cancel' | t }}</button>
+          <button type="submit" class="btn-save">{{ 'admin.saveService' | t }}</button>
         </div>
       </form>
     </div>
