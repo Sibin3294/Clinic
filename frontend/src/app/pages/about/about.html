@@ -47,7 +47,7 @@
     <p class="lede">{{ 'about.whyP2' | t }}</p>
   </div>
   <div class="why-grid">
-    @for (item of whyMitra(); track item.title; let i = $index) {
+    @for (item of whyMithra(); track item.title; let i = $index) {
       <article class="why-card" appReveal [appRevealDelay]="i * 35">
         <app-why-icon [name]="item.icon" />
         <h3>{{ item.title }}</h3>

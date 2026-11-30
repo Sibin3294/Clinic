@@ -88,7 +88,7 @@
   </div>
 </section>
 
-<section class="statement why-mitra">
+<section class="statement why-mithra">
   <div class="wrap statement-inner" appReveal>
     <p class="kicker">{{ 'home.whyKicker' | t }}</p>
     <h2>{{ 'home.whyTitle' | t }}</h2>
@@ -98,7 +98,7 @@
   </div>
 
   <div class="wrap why-home-grid">
-    @for (item of whyMitra(); track item.title; let i = $index) {
+    @for (item of whyMithra(); track item.title; let i = $index) {
       <article class="why-home-card" appReveal [appRevealDelay]="i * 30">
         <app-why-icon [name]="item.icon" />
         <h3>{{ item.title }}</h3>
@@ -275,7 +275,7 @@
 
   <aside class="visit-card visit-float" appReveal [appRevealDelay]="120">
     <div class="visit-media">
-      <img src="banners/clinic-consulting.jpg" alt="Consulting room at Mitra Clinic" />
+      <img src="banners/clinic-consulting.jpg" alt="Consulting room at Mithra Clinic" />
     </div>
     <p class="panel-label">{{ 'home.findClinic' | t }}</p>
     <address>

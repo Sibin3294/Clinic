@@ -2,14 +2,14 @@ import { Banner, ClinicProfile, ClinicService, Doctor } from '../clinic.models';
 
 /** English overlays for public CMS content (keyed by slug / stable fields). */
 export const CLINIC_EN: Partial<ClinicProfile> = {
-  name: 'Mitra Clinic',
+  name: 'Mithra Clinic',
   city: 'Koothali, Perambra',
   tagline: 'A trusted friend for your health!',
   lede:
-    'In Koothali, near Perambra, Mitra Clinic & Diagnostic Centre brings quality treatment and experienced doctors under one roof — from general medicine and specialty care to laboratory and pharmacy services.',
+    'In Koothali, near Perambra, Mithra Clinic & Diagnostic Centre brings quality treatment and experienced doctors under one roof — from general medicine and specialty care to laboratory and pharmacy services.',
   announcement: 'Sadaram · Free general doctor consultation 1–3 pm (except Sunday)',
   addressLines: [
-    'Mitra Clinic & Diagnostic Centre',
+    'Mithra Clinic & Diagnostic Centre',
     'Koothali Grama Panchayat, Perambra',
     'Kozhikode District, Kerala',
   ],
@@ -37,15 +37,15 @@ export const CLINIC_EN: Partial<ClinicProfile> = {
 
 export const BANNER_EN: Record<string, Partial<Banner>> = {
   'banners/clinic-exterior.jpg': {
-    alt: 'Entrance of Mitra Clinic',
+    alt: 'Entrance of Mithra Clinic',
     label: 'Exterior',
   },
   'banners/clinic-reception.jpg': {
-    alt: 'Reception at Mitra Clinic',
+    alt: 'Reception at Mithra Clinic',
     label: 'Reception',
   },
   'banners/clinic-consulting.jpg': {
-    alt: 'Consulting room at Mitra Clinic',
+    alt: 'Consulting room at Mithra Clinic',
     label: 'Consulting room',
   },
 };
@@ -205,13 +205,13 @@ export const ABOUT_VALUES_ML = [
   'സാമൂഹിക പ്രതിബദ്ധതയും മാനവികതയും',
 ];
 
-export type WhyMitraItem = {
+export type WhyMithraItem = {
   icon: 'doctors' | 'hours' | 'services' | 'calm' | 'parking' | 'hygiene' | 'rates' | 'sadaram';
   title: string;
   text: string;
 };
 
-export const ABOUT_WHY_EN: WhyMitraItem[] = [
+export const ABOUT_WHY_EN: WhyMithraItem[] = [
   {
     icon: 'doctors',
     title: 'Experienced doctors',
@@ -254,7 +254,7 @@ export const ABOUT_WHY_EN: WhyMitraItem[] = [
   },
 ];
 
-export const ABOUT_WHY_ML: WhyMitraItem[] = [
+export const ABOUT_WHY_ML: WhyMithraItem[] = [
   {
     icon: 'doctors',
     title: 'പ്രഗത്ഭരായ ഡോക്ടർമാർ',

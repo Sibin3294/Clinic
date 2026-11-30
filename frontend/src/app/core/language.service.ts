@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 
 export type Lang = 'ml' | 'en';
 
-const STORAGE_KEY = 'mitra-lang';
+const STORAGE_KEY = 'mithra-lang';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {

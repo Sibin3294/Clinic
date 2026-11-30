@@ -216,11 +216,11 @@ const en: Record<string, string> = {
   'nav.enquiryDesk': 'Enquiry desk',
   'footer.visit': 'Visit',
   'footer.hours': 'Hours',
-  'footer.lede': 'Mitra is here... with care for your health!',
+  'footer.lede': 'Mithra is here... with care for your health!',
   'lang.switch': 'മലയാളം',
   'lang.switchAria': 'Switch to Malayalam',
 
-  'home.kicker': 'Mitra Clinic',
+  'home.kicker': 'Mithra Clinic',
   'home.hero1': 'A caring touch',
   'home.hero2': 'for your health...',
   'home.ctaEnquiry': 'Send an enquiry',
@@ -232,12 +232,12 @@ const en: Record<string, string> = {
   'home.statServices': 'Services under one roof',
   'home.statHours': 'Doctor consultation hours',
   'home.statLab': 'Laboratory opens early',
-  'home.whyKicker': 'Why choose Mitra?',
-  'home.whyTitle': 'You can trust Mitra with your health...',
-  'home.whyEm': 'Mitra is here... with care for your health!',
+  'home.whyKicker': 'Why choose Mithra?',
+  'home.whyTitle': 'You can trust Mithra with your health...',
+  'home.whyEm': 'Mithra is here... with care for your health!',
   'home.whyP1':
     'When choosing a healthcare centre, doctors’ expertise matters — and so do the care patients receive, the facilities, the atmosphere, and the cost of treatment.',
-  'home.whyP2': 'Mitra Clinic works with importance given to all of these factors.',
+  'home.whyP2': 'Mithra Clinic works with importance given to all of these factors.',
   'home.whyMore': 'Learn more',
   'home.servicesKicker': 'Services',
   'home.servicesTitle': 'Complete healthcare',
@@ -246,7 +246,7 @@ const en: Record<string, string> = {
   'home.doctorsKicker': 'Speciality departments',
   'home.doctorsTitle': 'Expert care, close to you',
   'home.doctorsLede':
-    'Doctors with expertise across key medical specialties, available at Mitra Clinic.',
+    'Doctors with expertise across key medical specialties, available at Mithra Clinic.',
   'home.fullList': 'Full list',
   'home.consults': 'Consults:',
   'home.requestDoctor': 'Request this doctor',
@@ -270,7 +270,7 @@ const en: Record<string, string> = {
   'doctors.kicker': 'Speciality departments',
   'doctors.title': 'Expert care, close to you',
   'doctors.p1':
-    'One treatment approach is not enough for every health concern. That is why Mitra Clinic offers doctors with expertise across different medical specialties.',
+    'One treatment approach is not enough for every health concern. That is why Mithra Clinic offers doctors with expertise across different medical specialties.',
   'doctors.p2':
     'Based on patient needs, we provide consultation with expert doctors from key speciality departments.',
   'doctors.p3':
@@ -299,7 +299,7 @@ const en: Record<string, string> = {
   'lab.p1':
     'Accurate diagnosis is the foundation of every treatment. Laboratory tests are essential to assess a patient’s health and make the right treatment decisions.',
   'lab.p2':
-    'At Mitra Clinic, laboratory services are available from 6:30 am. We provide the tests needed to identify health concerns, track disease progress, and monitor how well treatment is working.',
+    'At Mithra Clinic, laboratory services are available from 6:30 am. We provide the tests needed to identify health concerns, track disease progress, and monitor how well treatment is working.',
   'lab.p3':
     'This also helps patients complete tests early in the morning and then see the doctor for follow-up care.',
   'lab.featuresKicker': 'Laboratory',
@@ -316,7 +316,7 @@ const en: Record<string, string> = {
   'contact.kicker': 'Contact',
   'contact.title': 'We are with you in your health journey...',
   'contact.lede':
-    'Reach Mitra Clinic for health questions, doctor consultations, and lab services. Share a preferred day and a short note.',
+    'Reach Mithra Clinic for health questions, doctor consultations, and lab services. Share a preferred day and a short note.',
   'contact.frontDesk': 'Front desk',
   'contact.phone': 'Phone',
   'contact.whatsapp': 'WhatsApp',
@@ -330,7 +330,7 @@ const en: Record<string, string> = {
 
   'gallery.kicker': 'Gallery',
   'gallery.title': 'Clinic visuals',
-  'gallery.lede': 'Real photos from Mitra Clinic & Diagnostic Centre.',
+  'gallery.lede': 'Real photos from Mithra Clinic & Diagnostic Centre.',
   'gallery.viewerKicker': '3D viewer',
   'gallery.viewerTitle': 'Swipe through the clinic',
   'gallery.viewerLede': 'Swipe · tap the centre photo to open fullscreen',
@@ -356,7 +356,7 @@ const en: Record<string, string> = {
   'about.lede':
     'Health is more than the absence of disease. True care protects physical and mental wellbeing and a safer life.',
   'about.p1':
-    'With this view, Mitra Clinic & Diagnostic Centre serves Koothali panchayat — making quality care easier to reach for Perambra and nearby areas.',
+    'With this view, Mithra Clinic & Diagnostic Centre serves Koothali panchayat — making quality care easier to reach for Perambra and nearby areas.',
   'about.p2':
     'We combine doctors, specialty care, laboratory, pharmacy, ECG, procedure room, observation, and home care for primary and specialty treatment under one roof.',
   'about.p3a':
@@ -372,24 +372,24 @@ const en: Record<string, string> = {
     'Become the trusted care centre for Koothali, Perambra, and nearby areas — continually improving quality with patient trust and satisfaction first.',
   'about.valuesKicker': 'Our values',
   'about.valuesTitle': 'Our Values',
-  'about.whyKicker': 'Why choose Mitra?',
-  'about.whyTitle': 'You can trust Mitra with your health...',
+  'about.whyKicker': 'Why choose Mithra?',
+  'about.whyTitle': 'You can trust Mithra with your health...',
   'about.whyP1':
     'When choosing a healthcare centre, doctors’ expertise matters — and so do the care patients receive, the facilities, the atmosphere, and the cost of treatment.',
-  'about.whyP2': 'Mitra Clinic works with importance given to all of these factors.',
+  'about.whyP2': 'Mithra Clinic works with importance given to all of these factors.',
   'about.ctaKicker': 'Contact',
   'about.ctaTitle': 'We are with you.',
   'about.ctaLede': 'Ask about services or book an appointment.',
   'about.ctaBtn': 'Send an enquiry',
 
   'sadaram.kicker': 'Sadaram',
-  'sadaram.title': 'Mitra’s social responsibility programme',
+  'sadaram.title': 'Mithra’s social responsibility programme',
   'sadaram.lede': 'Another name for care is Sadaram...',
   'sadaram.quote': 'Treatment is a right, not a privilege based on purchasing power!',
   'sadaram.p1':
     'When someone falls ill, care comes first. Yet financial hardship often stops people from seeing a doctor in time. Fear of cost still turns patients away.',
   'sadaram.p2':
-    'To offer a helping hand in such situations, Mitra Clinic & Diagnostic Centre management created Sadaram — a social responsibility programme.',
+    'To offer a helping hand in such situations, Mithra Clinic & Diagnostic Centre management created Sadaram — a social responsibility programme.',
   'sadaram.p3':
     'No eligible patient should be denied a doctor’s consultation because of money. That is the core idea.',
   'sadaram.benefitKicker': 'Sadaram benefit',
@@ -399,8 +399,8 @@ const en: Record<string, string> = {
   'sadaram.close1':
     'Sadaram is more than free care. It is a mark of responsibility to society — a human message that no patient should be denied treatment for lack of money.',
   'sadaram.close2':
-    'Everyone has a part in building a healthier community. Mitra takes up a small share of that duty.',
-  'sadaram.end': 'Mitra is here... with care, to hold you close!',
+    'Everyone has a part in building a healthier community. Mithra takes up a small share of that duty.',
+  'sadaram.end': 'Mithra is here... with care, to hold you close!',
   'sadaram.contact': 'Contact us',
 };
 

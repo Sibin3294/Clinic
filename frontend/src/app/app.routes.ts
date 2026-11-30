@@ -45,7 +45,7 @@ export const routes: Routes = [
   {
     path: 'admin/login',
     loadComponent: () => import('./pages/admin/login/login').then((m) => m.AdminLogin),
-    title: 'Admin login · Mitra Clinic',
+    title: 'Admin login · Mithra Clinic',
   },
   {
     path: 'admin',
@@ -55,7 +55,7 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () => import('./pages/admin/dashboard/dashboard').then((m) => m.AdminDashboard),
-        title: 'Admin · Mitra Clinic',
+        title: 'Admin · Mithra Clinic',
       },
       {
         path: 'banners',

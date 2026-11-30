@@ -19,7 +19,7 @@ export class About {
     this.language.lang() === 'en' ? ABOUT_VALUES_EN : ABOUT_VALUES_ML,
   );
 
-  readonly whyMitra = computed(() =>
+  readonly whyMithra = computed(() =>
     this.language.lang() === 'en' ? ABOUT_WHY_EN : ABOUT_WHY_ML,
   );
 }

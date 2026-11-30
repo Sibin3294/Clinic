@@ -33,7 +33,7 @@ export class Home {
   private readonly destroyRef = inject(DestroyRef);
   private readonly content = inject(ContentService);
   private readonly language = inject(LanguageService);
-  readonly whyMitra = computed(() =>
+  readonly whyMithra = computed(() =>
     this.language.lang() === 'en' ? ABOUT_WHY_EN : ABOUT_WHY_ML,
   );
   private timer: ReturnType<typeof setInterval> | undefined;
