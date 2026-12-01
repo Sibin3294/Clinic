@@ -35,12 +35,8 @@ services:
           name: clinic-web
           type: web
           property: url
-      - key: CLOUDINARY_CLOUD_NAME
-        sync: false
-      - key: CLOUDINARY_API_KEY
-        sync: false
-      - key: CLOUDINARY_API_SECRET
-        sync: false
+      # Cloudinary secrets: set CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET
+      # manually on clinic-api (Blueprint sync ignores new sync:false vars).
       - key: CLOUDINARY_FOLDER
         value: mithra-clinic
       - key: UPLOADS_DIR
