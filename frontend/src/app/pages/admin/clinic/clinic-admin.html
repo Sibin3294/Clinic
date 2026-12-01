@@ -1,12 +1,138 @@
 <div class="admin-page">
-  <header class="admin-page-head">
-    <h1>{{ 'admin.clinicTitle' | t }}</h1>
-    <p class="lede">{{ 'admin.clinicLede' | t }}</p>
-  </header>
-
   @if (loading()) {
     <p class="admin-msg">Loading…</p>
+  } @else if (detailOpen() && profile(); as clinic) {
+    <header class="admin-page-head">
+      <button type="button" class="admin-back-link" (click)="closeDetails()">← Back to clinic profile</button>
+      <h1>{{ clinic.name }}</h1>
+      <p class="lede">{{ clinic.city }} · full clinic details</p>
+    </header>
+
+    <div class="admin-toolbar">
+      <div class="admin-actions">
+        <app-admin-icon-btn icon="edit" tone="btn-edit" [label]="'admin.edit' | t" (pressed)="startEdit()" />
+      </div>
+      <a class="btn-muted btn-admin" href="/" target="_blank" rel="noopener">{{ 'admin.viewSite' | t }}</a>
+    </div>
+
+    <div class="admin-detail-card">
+      <div class="admin-detail-sections">
+        <section class="admin-detail-block">
+          <h2>{{ 'admin.profileDetails' | t }}</h2>
+          <dl class="admin-detail-meta">
+            <div>
+              <dt>{{ 'admin.name' | t }}</dt>
+              <dd>{{ clinic.name }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.city' | t }}</dt>
+              <dd>{{ clinic.city }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.tagline' | t }}</dt>
+              <dd>{{ clinic.tagline }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.announcement' | t }}</dt>
+              <dd>{{ clinic.announcement }}</dd>
+            </div>
+          </dl>
+          <p>{{ clinic.lede }}</p>
+        </section>
+
+        <section class="admin-detail-block">
+          <h2>{{ 'admin.contactSocial' | t }}</h2>
+          <dl class="admin-detail-meta">
+            <div>
+              <dt>Phone</dt>
+              <dd>{{ clinic.phoneDisplay || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Phone link</dt>
+              <dd class="admin-path">{{ clinic.phoneHref || '—' }}</dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd>{{ clinic.whatsappDisplay || '—' }}</dd>
+            </div>
+            <div>
+              <dt>WhatsApp link</dt>
+              <dd class="admin-path">{{ clinic.whatsappHref || '—' }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.email' | t }}</dt>
+              <dd>{{ clinic.email || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Google Maps</dt>
+              <dd class="admin-path">{{ clinic.mapUrl || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Facebook</dt>
+              <dd class="admin-path">{{ clinic.facebookUrl || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd class="admin-path">{{ clinic.instagramUrl || '—' }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="admin-detail-block">
+          <h2>{{ 'admin.locationHours' | t }}</h2>
+          <dl class="admin-detail-meta">
+            <div>
+              <dt>Address</dt>
+              <dd>
+                @if (clinic.addressLines?.length) {
+                  @for (line of clinic.addressLines; track line) {
+                    <div>{{ line }}</div>
+                  }
+                } @else {
+                  —
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>
+                @if (clinic.hours?.length) {
+                  @for (hour of clinic.hours; track hour.days) {
+                    <div>{{ hour.days }} · {{ hour.time }}</div>
+                  }
+                } @else {
+                  —
+                }
+              </dd>
+            </div>
+          </dl>
+
+          @if (clinic.notes?.length) {
+            <h3 class="admin-detail-subhead">Notes</h3>
+            <ul class="admin-detail-list">
+              @for (note of clinic.notes; track note) {
+                <li>{{ note }}</li>
+              }
+            </ul>
+          }
+
+          @if (clinic.departments?.length) {
+            <h3 class="admin-detail-subhead">Departments</h3>
+            <ul class="admin-detail-tags">
+              @for (dept of clinic.departments; track dept) {
+                <li>{{ dept }}</li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
+    </div>
   } @else if (profile(); as clinic) {
+    <header class="admin-page-head">
+      <h1>{{ 'admin.clinicTitle' | t }}</h1>
+      <p class="lede">{{ 'admin.clinicLede' | t }}</p>
+    </header>
+
     <div class="admin-table-wrap">
       <table class="admin-table">
         <thead>
@@ -18,7 +144,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr class="admin-row-clickable" (click)="openDetails()">
             <td>
               <div class="enquiry-detail">
                 <strong>{{ clinic.name }}</strong>
@@ -46,7 +172,8 @@
                 }
               </div>
             </td>
-            <td class="admin-actions">
+            <td class="admin-actions" (click)="$event.stopPropagation()">
+              <app-admin-icon-btn icon="view" tone="btn-info" label="View details" (pressed)="openDetails()" />
               <app-admin-icon-btn icon="edit" tone="btn-edit" [label]="'admin.edit' | t" (pressed)="startEdit()" />
             </td>
           </tr>

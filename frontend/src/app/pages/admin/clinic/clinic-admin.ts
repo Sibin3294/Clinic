@@ -21,6 +21,7 @@ export class ClinicAdmin {
 
   readonly loading = signal(true);
   readonly profile = signal<ClinicProfile | null>(null);
+  readonly detailOpen = signal(false);
   readonly formOpen = signal(false);
   readonly formError = signal('');
 
@@ -60,6 +61,15 @@ export class ClinicAdmin {
         notifyError('Could not load clinic profile');
       },
     });
+  }
+
+  openDetails(): void {
+    if (!this.profile()) return;
+    this.detailOpen.set(true);
+  }
+
+  closeDetails(): void {
+    this.detailOpen.set(false);
   }
 
   startEdit(): void {
@@ -127,6 +137,7 @@ export class ClinicAdmin {
       next: (clinic) => {
         this.profile.set(clinic);
         this.closeForm();
+        this.detailOpen.set(true);
         notifySuccess('Clinic profile saved');
       },
       error: (err) => {

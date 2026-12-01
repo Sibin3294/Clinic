@@ -990,7 +990,8 @@
   border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
 }
 
-.admin-detail-block h2 {
+.admin-detail-block h2,
+.admin-detail-subhead {
   margin: 0;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
@@ -998,6 +999,10 @@
   color: color-mix(in srgb, var(--pine) 78%, var(--ink-soft));
   font-family: inherit;
   font-weight: 650;
+}
+
+.admin-detail-subhead {
+  margin-top: 0.35rem;
 }
 
 .admin-detail-block p {
