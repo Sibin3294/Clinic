@@ -1,5 +1,6 @@
 const express = require('express');
 const { requireAdmin } = require('../middleware/auth');
+const { env } = require('../config/env');
 const { upload, cloudinaryEnabled, MAX_IMAGE_BYTES } = require('../middleware/upload');
 const { uploadImageBuffer } = require('../config/cloudinary');
 const { asyncHandler } = require('../utils/asyncHandler');
@@ -11,6 +12,12 @@ router.post(
   '/',
   requireAdmin,
   (req, res, next) => {
+    if (env.isRender && !cloudinaryEnabled) {
+      return res.status(503).json({
+        message:
+          'Image uploads need Cloudinary on Render. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET on clinic-api, then redeploy.',
+      });
+    }
     upload.single('image')(req, res, (err) => {
       if (err) {
         if (err.code === 'LIMIT_FILE_SIZE') {
@@ -29,16 +36,23 @@ router.post(
     }
 
     if (cloudinaryEnabled) {
-      const uploaded = await uploadImageBuffer(req.file);
-      return res.status(201).json({
-        url: uploaded.url,
-        publicId: uploaded.publicId,
-        filename: uploaded.publicId,
-        originalName: req.file.originalname,
-        size: uploaded.bytes,
-        mimeType: req.file.mimetype,
-        storage: 'cloudinary',
-      });
+      try {
+        const uploaded = await uploadImageBuffer(req.file);
+        return res.status(201).json({
+          url: uploaded.url,
+          publicId: uploaded.publicId,
+          filename: uploaded.publicId,
+          originalName: req.file.originalname,
+          size: uploaded.bytes,
+          mimeType: req.file.mimetype,
+          storage: 'cloudinary',
+        });
+      } catch (err) {
+        const detail = err?.message || 'Cloudinary upload failed';
+        return res.status(502).json({
+          message: `Image upload failed: ${detail}`,
+        });
+      }
     }
 
     // Local fallback when Cloudinary env vars are not set (dev only).

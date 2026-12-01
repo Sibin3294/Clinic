@@ -5,7 +5,7 @@ const morgan = require('morgan');
 const { connectDb } = require('./config/db');
 const { env } = require('./config/env');
 const { ensureAdmin, seedContent } = require('./seed/seed');
-const { uploadsDir } = require('./middleware/upload');
+const { uploadsDir, cloudinaryEnabled } = require('./middleware/upload');
 
 const authRoutes = require('./routes/auth');
 const bannerRoutes = require('./routes/banners');
@@ -43,7 +43,11 @@ async function bootstrap() {
   app.use('/uploads', express.static(uploadsDir));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'clinic-api' });
+    res.json({
+      ok: true,
+      service: 'clinic-api',
+      uploads: cloudinaryEnabled ? 'cloudinary' : 'local',
+    });
   });
 
   app.use('/api/auth', authRoutes);
