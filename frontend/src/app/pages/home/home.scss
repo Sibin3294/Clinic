@@ -382,30 +382,79 @@
   display: none;
 }
 
-.home-expand-btn {
-  appearance: none;
-  border: 1px solid color-mix(in srgb, var(--pine) 22%, var(--line));
-  background: color-mix(in srgb, var(--pine) 6%, #fff);
-  color: var(--pine);
-  border-radius: 999px;
-  padding: 0.7rem 1.15rem;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  width: 100%;
-  max-width: 16rem;
-  margin-inline: auto;
-  display: inline-flex;
+.home-expand-link {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+  text-decoration: none;
+  color: var(--pine-mid);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.home-expand-btn:hover {
-  background: color-mix(in srgb, var(--pine) 10%, #fff);
+.home-expand-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--pine) 28%, var(--line)),
+    transparent
+  );
+}
+
+.home-expand-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.15rem 0.1rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border-bottom: 1px solid color-mix(in srgb, var(--pine) 28%, transparent);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.home-expand-chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.22s ease;
+  opacity: 0.85;
+}
+
+.home-expand-chevron.is-open {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+.home-expand-link:hover .home-expand-label,
+.home-expand-link:focus-visible .home-expand-label {
+  color: var(--pine);
+  border-bottom-color: color-mix(in srgb, var(--gold-soft) 70%, var(--pine));
+  transform: translateY(-1px);
+}
+
+.home-expand-link:focus-visible {
+  outline: none;
+}
+
+.home-expand-link:focus-visible .home-expand-label {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-soft) 35%, transparent);
+  border-radius: 2px;
 }
 
 .home-expand-stage {
-  padding: 8px 0 4px;
+  padding: 14px 0 6px;
 }
 
 .why-home-more {
@@ -948,7 +997,7 @@
   .home-expand {
     display: flex;
     justify-content: center;
-    padding: 4px 0 18px;
+    padding: 10px 0 20px;
   }
 
   .stage {

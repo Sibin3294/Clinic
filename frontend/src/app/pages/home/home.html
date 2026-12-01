@@ -109,9 +109,22 @@
 
   @if (canExpandWhy()) {
     <div class="wrap home-expand">
-      <button type="button" class="home-expand-btn" (click)="toggleWhyExpanded()">
-        {{ (whyExpanded() ? 'home.seeLess' : 'home.seeMore') | t }}
-      </button>
+      <a
+        class="home-expand-link"
+        href="#"
+        role="button"
+        [attr.aria-expanded]="whyExpanded()"
+        (click)="$event.preventDefault(); toggleWhyExpanded()"
+        (keydown.enter)="$event.preventDefault(); toggleWhyExpanded()"
+        (keydown.space)="$event.preventDefault(); toggleWhyExpanded()"
+      >
+        <span class="home-expand-rule" aria-hidden="true"></span>
+        <span class="home-expand-label">
+          {{ (whyExpanded() ? 'home.seeLess' : 'home.seeMore') | t }}
+          <span class="home-expand-chevron" [class.is-open]="whyExpanded()" aria-hidden="true"></span>
+        </span>
+        <span class="home-expand-rule" aria-hidden="true"></span>
+      </a>
     </div>
   }
 
@@ -157,9 +170,22 @@
 
       @if (canExpandServices()) {
         <div class="home-expand home-expand-stage">
-          <button type="button" class="home-expand-btn" (click)="toggleServicesExpanded()">
-            {{ (servicesExpanded() ? 'home.seeLess' : 'home.seeMore') | t }}
-          </button>
+          <a
+            class="home-expand-link"
+            href="#"
+            role="button"
+            [attr.aria-expanded]="servicesExpanded()"
+            (click)="$event.preventDefault(); toggleServicesExpanded()"
+            (keydown.enter)="$event.preventDefault(); toggleServicesExpanded()"
+            (keydown.space)="$event.preventDefault(); toggleServicesExpanded()"
+          >
+            <span class="home-expand-rule" aria-hidden="true"></span>
+            <span class="home-expand-label">
+              {{ (servicesExpanded() ? 'home.seeLess' : 'home.seeMore') | t }}
+              <span class="home-expand-chevron" [class.is-open]="servicesExpanded()" aria-hidden="true"></span>
+            </span>
+            <span class="home-expand-rule" aria-hidden="true"></span>
+          </a>
         </div>
       }
     </div>
