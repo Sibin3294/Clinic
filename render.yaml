@@ -30,11 +30,10 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+      # Hardcoded to avoid Blueprint sync failures from invalid fromService
+      # property: url (not in current schema). Update if the site hostname changes.
       - key: CORS_ORIGIN
-        fromService:
-          name: clinic-web
-          type: web
-          property: url
+        value: https://clinic-web-q002.onrender.com
       # Cloudinary secrets: set CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET
       # manually on clinic-api (Blueprint sync ignores new sync:false vars).
       - key: CLOUDINARY_FOLDER
