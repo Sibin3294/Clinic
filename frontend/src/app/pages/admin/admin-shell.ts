@@ -5,6 +5,16 @@ import { AuthService } from '../../core/auth.service';
 import { TPipe } from '../../core/t.pipe';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+type AdminNavIcon =
+  | 'dashboard'
+  | 'banners'
+  | 'doctors'
+  | 'services'
+  | 'labs'
+  | 'pharmacy'
+  | 'clinic'
+  | 'enquiries';
+
 @Component({
   selector: 'app-admin-shell',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe],
@@ -17,6 +27,23 @@ export class AdminShell {
 
   readonly admin = this.auth.currentAdmin;
   readonly menuOpen = signal(false);
+
+  readonly navItems: Array<{
+    path: string;
+    icon: AdminNavIcon;
+    labelKey?: string;
+    label?: string;
+    exact?: boolean;
+  }> = [
+    { path: '/admin', icon: 'dashboard', labelKey: 'admin.dashboard', exact: true },
+    { path: '/admin/banners', icon: 'banners', labelKey: 'admin.banners' },
+    { path: '/admin/doctors', icon: 'doctors', labelKey: 'admin.doctors' },
+    { path: '/admin/services', icon: 'services', labelKey: 'admin.services' },
+    { path: '/admin/labs', icon: 'labs', label: 'Labs' },
+    { path: '/admin/pharmacy', icon: 'pharmacy', label: 'Pharmacy' },
+    { path: '/admin/clinic', icon: 'clinic', labelKey: 'admin.clinic' },
+    { path: '/admin/enquiries', icon: 'enquiries', labelKey: 'admin.enquiries' },
+  ];
 
   constructor() {
     this.router.events
