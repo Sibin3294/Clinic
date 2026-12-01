@@ -378,6 +378,36 @@
   }
 }
 
+.home-expand {
+  display: none;
+}
+
+.home-expand-btn {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--pine) 22%, var(--line));
+  background: color-mix(in srgb, var(--pine) 6%, #fff);
+  color: var(--pine);
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  max-width: 16rem;
+  margin-inline: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-expand-btn:hover {
+  background: color-mix(in srgb, var(--pine) 10%, #fff);
+}
+
+.home-expand-stage {
+  padding: 8px 0 4px;
+}
+
 .why-home-more {
   margin-top: 1.25rem;
 }
@@ -913,6 +943,12 @@
 
   .why-home-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-expand {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0 18px;
   }
 
   .stage {

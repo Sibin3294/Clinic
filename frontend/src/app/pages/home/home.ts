@@ -42,12 +42,32 @@ export class Home {
   private timer: ReturnType<typeof setInterval> | undefined;
   private frame = 0;
   private readonly doctorCarousel: ReturnType<typeof createLoopCarousel>;
+  private readonly mobilePreviewLimit = 4;
 
   readonly banner = viewChild<ElementRef<HTMLElement>>('banner');
   readonly clinic = this.content.clinic;
   readonly doctors = this.content.doctors;
   readonly services = this.content.services;
   readonly slides = this.content.banners;
+  readonly isCompactHome = signal(false);
+  readonly whyExpanded = signal(false);
+  readonly servicesExpanded = signal(false);
+  readonly visibleWhyMithra = computed(() => {
+    const items = this.whyMithra();
+    if (!this.isCompactHome() || this.whyExpanded()) return items;
+    return items.slice(0, this.mobilePreviewLimit);
+  });
+  readonly visibleServices = computed(() => {
+    const items = this.services();
+    if (!this.isCompactHome() || this.servicesExpanded()) return items;
+    return items.slice(0, this.mobilePreviewLimit);
+  });
+  readonly canExpandWhy = computed(
+    () => this.isCompactHome() && this.whyMithra().length > this.mobilePreviewLimit,
+  );
+  readonly canExpandServices = computed(
+    () => this.isCompactHome() && this.services().length > this.mobilePreviewLimit,
+  );
   readonly carouselDoctors = computed(() => this.doctors());
   readonly doctorsPerView = signal(3);
   readonly doctorIndex = signal(0);
@@ -107,7 +127,11 @@ export class Home {
         this.doctorCarousel.start();
       }
       this.updateDoctorsPerView();
-      const onResize = () => this.updateDoctorsPerView();
+      this.updateCompactHome();
+      const onResize = () => {
+        this.updateDoctorsPerView();
+        this.updateCompactHome();
+      };
       window.addEventListener('resize', onResize, { passive: true });
       this.destroyRef.onDestroy(() => {
         this.stop();
@@ -116,6 +140,14 @@ export class Home {
         window.removeEventListener('resize', onResize);
       });
     });
+  }
+
+  toggleWhyExpanded(): void {
+    this.whyExpanded.update((open) => !open);
+  }
+
+  toggleServicesExpanded(): void {
+    this.servicesExpanded.update((open) => !open);
   }
 
   show(index: number): void {
@@ -156,6 +188,15 @@ export class Home {
   private updateDoctorsPerView(): void {
     const width = window.innerWidth;
     this.doctorsPerView.set(width < 700 ? 1 : width < 1100 ? 2 : 3);
+  }
+
+  private updateCompactHome(): void {
+    const compact = window.innerWidth <= 800;
+    this.isCompactHome.set(compact);
+    if (!compact) {
+      this.whyExpanded.set(false);
+      this.servicesExpanded.set(false);
+    }
   }
 
   private bindParallax(): void {
