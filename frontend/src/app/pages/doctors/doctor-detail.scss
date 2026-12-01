@@ -1,0 +1,120 @@
+.doctor-detail-hero {
+  padding-bottom: 0.5rem;
+}
+
+.doctor-back {
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+  color: var(--pine);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 560;
+  border-bottom: 1px solid color-mix(in srgb, var(--pine) 28%, transparent);
+}
+
+.doctor-back:hover {
+  border-bottom-color: var(--pine);
+}
+
+.doctor-detail-credentials {
+  max-width: 36rem;
+}
+
+.doctor-detail {
+  padding-top: 1.25rem;
+}
+
+.doctor-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.doctor-detail-media {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.doctor-detail-media .portrait {
+  border-radius: 24px;
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-sm, 0 10px 28px rgba(18, 53, 47, 0.08));
+}
+
+.doctor-photo-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.doctor-photo-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper-strong);
+  cursor: zoom-in;
+}
+
+.doctor-photo-thumb.is-active {
+  border-color: color-mix(in srgb, var(--pine) 40%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pine) 22%, transparent);
+}
+
+.doctor-photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.doctor-detail-main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.doctor-detail-block {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.doctor-detail-block h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+
+.doctor-detail-block p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.doctor-detail-meta {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-strong);
+}
+
+.doctor-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+@media (max-width: 860px) {
+  .doctor-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-detail-media .portrait {
+    aspect-ratio: 4 / 3;
+    max-width: 28rem;
+  }
+}

@@ -3,7 +3,6 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/auth.service';
 import { notifyError, notifySuccess } from '../../../core/confirm-dialog';
-import { LanguageService } from '../../../core/language.service';
 import { TPipe } from '../../../core/t.pipe';
 import { t } from '../../../core/i18n/ui';
 
@@ -17,11 +16,6 @@ export class AdminLogin {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly language = inject(LanguageService);
-
-  toggleLanguage(): void {
-    this.language.toggle();
-  }
 
   readonly loading = signal(false);
   readonly showPassword = signal(false);
@@ -40,7 +34,7 @@ export class AdminLogin {
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      notifyError(t(this.language.lang(), 'admin.loginInvalid'));
+      notifyError(t('en', 'admin.loginInvalid'));
       return;
     }
     this.loading.set(true);
@@ -48,12 +42,12 @@ export class AdminLogin {
     this.auth.login(email, password).subscribe({
       next: () => {
         this.loading.set(false);
-        notifySuccess(t(this.language.lang(), 'admin.welcomeBack'));
+        notifySuccess(t('en', 'admin.welcomeBack'));
         void this.router.navigateByUrl('/admin');
       },
       error: (err) => {
         this.loading.set(false);
-        notifyError(err?.error?.message || t(this.language.lang(), 'admin.loginFailed'));
+        notifyError(err?.error?.message || t('en', 'admin.loginFailed'));
       },
     });
   }

@@ -24,7 +24,7 @@
         @for (item of items(); track item.id) {
           <tr>
             <td>
-              <img class="admin-thumb" [src]="item.src | mediaUrl" [alt]="item.alt" />
+              <img appLightbox class="admin-thumb" [src]="item.src | mediaUrl" [alt]="item.alt" />
             </td>
             <td>{{ item.label }}</td>
             <td class="admin-path">{{ item.src }}</td>
@@ -35,8 +35,13 @@
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-edit" (click)="startEdit(item)">{{ 'admin.edit' | t }}</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
+              <app-admin-icon-btn icon="edit" tone="btn-edit" [label]="'admin.edit' | t" (pressed)="startEdit(item)" />
+              <app-admin-icon-btn
+                icon="delete"
+                tone="btn-danger"
+                [label]="'admin.delete' | t"
+                (pressed)="remove(item)"
+              />
             </td>
           </tr>
         }
@@ -73,18 +78,23 @@
           </label>
         </div>
 
-        <div class="upload-block">
+        <div class="upload-block" [class.is-uploading]="uploading()">
           <label>
             Upload image
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" (change)="onFileSelected($event)" />
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              (change)="onFileSelected($event)"
+              [disabled]="uploading()"
+            />
           </label>
-          <p class="upload-hint">JPEG, PNG, WebP, or GIF · max 5 MB</p>
+          <p class="upload-hint">JPEG, PNG, WebP, or GIF · max 10 MB</p>
           @if (uploading()) {
-            <p class="upload-hint">Uploading…</p>
+            <app-upload-progress [percent]="uploadPercent()" [phase]="uploadPhase()" />
           }
           @if (form.controls.src.value) {
             <div class="upload-preview">
-              <img [src]="form.controls.src.value | mediaUrl" alt="Banner preview" />
+              <img appLightbox [src]="form.controls.src.value | mediaUrl" alt="Banner preview" />
               <p class="admin-path">{{ form.controls.src.value }}</p>
             </div>
           }
@@ -92,7 +102,7 @@
 
         <label>
           Image path / URL
-          <input formControlName="src" placeholder="/uploads/… or banners/…" />
+          <input formControlName="src" placeholder="Cloudinary URL, /uploads/…, or banners/…" />
         </label>
         <label>Alt text <textarea formControlName="alt"></textarea></label>
         <div class="admin-actions">

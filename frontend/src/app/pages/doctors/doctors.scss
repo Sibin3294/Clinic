@@ -30,6 +30,15 @@
   padding-top: 1rem;
 }
 
+.doctor-card-summary .doctor-credentials,
+.doctor-card-summary .doctor-days {
+  margin: 0;
+}
+
+.doctor-card-summary .doctor-days {
+  font-size: 0.95rem;
+}
+
 .doctor-carousel-empty {
   margin: 0;
   padding: 1.25rem 1.1rem;

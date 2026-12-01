@@ -1,0 +1,210 @@
+<div class="admin-page">
+  @if (loading()) {
+    <p class="admin-msg">Loading…</p>
+  } @else if (detailOpen() && item(); as lab) {
+    <header class="admin-page-head">
+      <button type="button" class="admin-back-link" (click)="closeDetails()">← Back to labs</button>
+      <h1>{{ lab.name }}</h1>
+      <p class="lede">{{ lab.department }} · full details</p>
+    </header>
+
+    <div class="admin-toolbar">
+      <div class="admin-actions">
+        <app-admin-icon-btn icon="edit" tone="btn-edit" label="Edit" (pressed)="startEdit()" />
+        <app-admin-icon-btn icon="delete" tone="btn-danger" label="Delete" (pressed)="remove()" />
+      </div>
+      <a class="btn-muted btn-admin" href="/laboratory" target="_blank" rel="noopener">Open public page</a>
+    </div>
+
+    <div class="admin-detail-card">
+      <div class="admin-detail-grid">
+        <div class="admin-detail-media">
+          <app-admin-image-gallery
+            [images]="serviceImages(lab)"
+            [alt]="lab.name"
+            (open)="openGallery($event)"
+          />
+        </div>
+
+        <div class="admin-detail-sections">
+          <section class="admin-detail-block">
+            <h2>Overview</h2>
+            <dl class="admin-detail-meta">
+              <div>
+                <dt>Name</dt>
+                <dd>{{ lab.name }}</dd>
+              </div>
+              <div>
+                <dt>Department</dt>
+                <dd>{{ lab.department }}</dd>
+              </div>
+              <div>
+                <dt>Duration</dt>
+                <dd>{{ lab.duration }}</dd>
+              </div>
+              <div>
+                <dt>Slug</dt>
+                <dd class="admin-path">{{ lab.slug || lab.id }}</dd>
+              </div>
+              <div>
+                <dt>Images</dt>
+                <dd>{{ serviceImages(lab).length }} / {{ maxImages }}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="admin-detail-block">
+            <h2>Summary</h2>
+            <p>{{ lab.summary }}</p>
+          </section>
+
+          @if (lab.includes.length) {
+            <section class="admin-detail-block">
+              <h2>Includes</h2>
+              <ul class="admin-detail-list">
+                @for (entry of lab.includes; track entry) {
+                  <li>{{ entry }}</li>
+                }
+              </ul>
+            </section>
+          }
+
+          <section class="admin-detail-block">
+            <h2>Suited for</h2>
+            <p>{{ lab.suitedFor }}</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <header class="admin-page-head">
+      <h1>Labs</h1>
+      <p class="lede">Laboratory content. Not listed under Services.</p>
+    </header>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Duration</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (item(); as lab) {
+            <tr class="admin-row-clickable" (click)="openDetails()">
+              <td>
+                @if (servicePrimaryImage(lab); as primary) {
+                  <img appLightbox class="admin-thumb" [src]="primary | mediaUrl" [alt]="lab.name" />
+                  @if (serviceImages(lab).length > 1) {
+                    <div class="meta">{{ serviceImages(lab).length }} images</div>
+                  }
+                } @else {
+                  <span class="meta">—</span>
+                }
+              </td>
+              <td>
+                <div>{{ lab.name }}</div>
+                <div class="meta">{{ lab.summary }}</div>
+              </td>
+              <td>{{ lab.department }}</td>
+              <td>{{ lab.duration }}</td>
+              <td class="admin-actions" (click)="$event.stopPropagation()">
+                <app-admin-icon-btn icon="view" tone="btn-info" label="View details" (pressed)="openDetails()" />
+                <app-admin-icon-btn icon="edit" tone="btn-edit" label="Edit" (pressed)="startEdit()" />
+                <app-admin-icon-btn icon="delete" tone="btn-danger" label="Delete" (pressed)="remove()" />
+              </td>
+            </tr>
+          } @else {
+            <tr>
+              <td colspan="5">No labs content yet. Re-seed the database to restore it.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (formOpen()) {
+  <div class="admin-modal-backdrop" (click)="closeForm()" role="presentation">
+    <div
+      class="admin-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Edit labs"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="admin-modal-head">
+        <h2>Edit labs</h2>
+        <button type="button" class="admin-modal-close" (click)="closeForm()" aria-label="Close">×</button>
+      </div>
+
+      @if (formError()) {
+        <p class="admin-msg error">{{ formError() }}</p>
+      }
+
+      <form class="admin-form" [formGroup]="form" (ngSubmit)="save()">
+        <div class="upload-block" [class.is-uploading]="uploading()">
+          <label>
+            Labs images
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              multiple
+              (change)="onImagesSelected($event)"
+              [disabled]="uploading() || imagesRemaining() === 0"
+            />
+          </label>
+          <p class="upload-hint">
+            JPEG, PNG, WebP, or GIF · max 10 MB each · up to {{ maxImages }} images. First image is the cover.
+          </p>
+          @if (uploading()) {
+            @if (uploadLabel()) {
+              <p class="upload-hint">{{ uploadLabel() }}</p>
+            }
+            <app-upload-progress [percent]="uploadPercent()" [phase]="uploadPhase()" />
+          }
+          @if (images().length) {
+            <div class="admin-photo-grid">
+              @for (src of images(); track src; let i = $index) {
+                <div class="admin-photo-tile" [class.is-primary]="i === 0">
+                  <img appLightbox [src]="src | mediaUrl" [alt]="'Labs image ' + (i + 1)" />
+                  @if (i === 0) {
+                    <span class="admin-photo-badge">Cover</span>
+                  }
+                  <div class="admin-photo-tile-actions">
+                    @if (i > 0) {
+                      <button type="button" class="btn-muted" (click)="setPrimaryImage(i)" [disabled]="uploading()">
+                        Make cover
+                      </button>
+                    }
+                    <button type="button" class="btn-danger" (click)="removeImage(i)" [disabled]="uploading()">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="grid">
+          <label>Name <input formControlName="name" /></label>
+          <label>Department <input formControlName="department" /></label>
+          <label>Duration <input formControlName="duration" /></label>
+        </div>
+        <label>Summary <textarea formControlName="summary" rows="4"></textarea></label>
+        <label>Includes (one per line) <textarea formControlName="includes" rows="6"></textarea></label>
+        <label>Suited for <textarea formControlName="suitedFor" rows="3"></textarea></label>
+        <div class="admin-actions">
+          <button type="button" class="btn-muted" (click)="closeForm()">Cancel</button>
+          <button type="submit" class="btn-save" [disabled]="uploading()">Save labs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

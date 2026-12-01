@@ -2,7 +2,6 @@ import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
-import { LanguageService } from '../../core/language.service';
 import { TPipe } from '../../core/t.pipe';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -15,14 +14,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class AdminShell {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly language = inject(LanguageService);
 
   readonly admin = this.auth.currentAdmin;
   readonly menuOpen = signal(false);
-
-  toggleLanguage(): void {
-    this.language.toggle();
-  }
 
   constructor() {
     this.router.events

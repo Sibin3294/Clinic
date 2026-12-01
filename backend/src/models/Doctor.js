@@ -18,11 +18,44 @@ const doctorSchema = new mongoose.Schema(
     initials: { type: String, required: true, trim: true },
     tone: { type: String, enum: tones, default: 'pine' },
     photo: { type: String, default: '', trim: true },
+    photos: {
+      type: [String],
+      default: [],
+      validate: {
+        validator(value) {
+          return Array.isArray(value) && value.length <= 5;
+        },
+        message: 'A doctor can have at most 5 photos',
+      },
+    },
     active: { type: Boolean, default: true },
     order: { type: Number, default: 0 },
   },
   { timestamps: true },
 );
+
+function normalizePhotos(ret) {
+  const photos = Array.isArray(ret.photos)
+    ? ret.photos.map((item) => String(item || '').trim()).filter(Boolean).slice(0, 5)
+    : [];
+  if (!photos.length && ret.photo) {
+    photos.push(String(ret.photo).trim());
+  }
+  ret.photos = photos;
+  ret.photo = photos[0] || '';
+}
+
+doctorSchema.pre('validate', function normalizeDoctorPhotos(next) {
+  const photos = Array.isArray(this.photos)
+    ? this.photos.map((item) => String(item || '').trim()).filter(Boolean).slice(0, 5)
+    : [];
+  if (!photos.length && this.photo) {
+    photos.push(String(this.photo).trim());
+  }
+  this.photos = photos;
+  this.photo = photos[0] || '';
+  next();
+});
 
 doctorSchema.set('toJSON', {
   virtuals: true,
@@ -30,6 +63,7 @@ doctorSchema.set('toJSON', {
   transform(_doc, ret) {
     ret.id = ret.slug || ret._id.toString();
     ret._id = ret._id.toString();
+    normalizePhotos(ret);
     return ret;
   },
 });

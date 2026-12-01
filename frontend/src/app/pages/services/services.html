@@ -24,9 +24,6 @@
               <li>{{ item }}</li>
             }
           </ul>
-          @if ((service.slug || service.id) === 'laboratory') {
-            <a class="text-link" routerLink="/laboratory">{{ 'services.labLink' | t }}</a>
-          }
           <a class="text-link" [routerLink]="['/contact']" [queryParams]="{ department: service.department }">
             {{ service.name }} — {{ 'services.enquire' | t }}
           </a>

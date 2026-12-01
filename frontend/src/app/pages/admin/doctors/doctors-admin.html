@@ -1,65 +1,195 @@
 <div class="admin-page">
-  <header class="admin-page-head">
-    <h1>{{ 'admin.doctorsTitle' | t }}</h1>
-    <p class="lede">{{ 'admin.doctorsLede' | t }}</p>
-  </header>
+  @if (selected(); as doctor) {
+    <header class="admin-page-head">
+      <button type="button" class="admin-back-link" (click)="closeDetails()">← Back to doctors</button>
+      <h1>{{ doctor.name }}</h1>
+      <p class="lede">{{ doctor.specialty }} · full profile</p>
+    </header>
 
-  <div class="admin-toolbar">
-    <button type="button" class="btn-add" (click)="startCreate()">{{ 'admin.addDoctor' | t }}</button>
-  </div>
+    <div class="admin-toolbar">
+      <div class="admin-actions">
+        <app-admin-icon-btn icon="edit" tone="btn-edit" label="Edit" (pressed)="startEdit(doctor)" />
+        <app-admin-icon-btn icon="delete" tone="btn-danger" label="Delete" (pressed)="remove(doctor)" />
+      </div>
+      <a
+        class="btn-muted btn-admin"
+        [href]="'/doctors/' + (doctor.slug || doctor.id)"
+        target="_blank"
+        rel="noopener"
+      >
+        Open public page
+      </a>
+    </div>
 
-  <div class="admin-table-wrap">
-    <table class="admin-table">
-      <thead>
-        <tr>
-          <th>{{ 'admin.photo' | t }}</th>
-          <th>{{ 'admin.name' | t }}</th>
-          <th>{{ 'admin.specialty' | t }}</th>
-          <th>{{ 'admin.daysHours' | t }}</th>
-          <th>{{ 'admin.phone' | t }}</th>
-          <th>{{ 'admin.active' | t }}</th>
-          <th>{{ 'admin.actions' | t }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of items(); track item.id) {
-          <tr>
-            <td>
-              <span class="admin-avatar" [attr.data-tone]="item.tone">
-                @if (item.photo) {
-                  <img class="admin-thumb admin-thumb-round" [src]="item.photo | mediaUrl" [alt]="item.name" />
-                } @else {
-                  <img class="admin-thumb admin-thumb-round doctor-placeholder" [src]="doctorPlaceholder" [alt]="''" aria-hidden="true" />
-                  <span class="admin-avatar-letters">{{ item.initials }}</span>
+    <div class="admin-detail-card">
+      <div class="admin-detail-grid">
+        <div class="admin-detail-media">
+          <app-admin-image-gallery
+            [images]="doctorPhotos(doctor)"
+            [alt]="doctor.name"
+            (open)="openGallery($event)"
+          />
+          <span class="admin-badge" [class.is-on]="doctor.active !== false" [class.is-off]="doctor.active === false">
+            {{ doctor.active === false ? 'Hidden' : 'Active' }}
+          </span>
+        </div>
+
+        <div class="admin-detail-sections">
+          <section class="admin-detail-block">
+            <h2>Profile</h2>
+            <dl class="admin-detail-meta">
+              <div>
+                <dt>Name</dt>
+                <dd>{{ doctor.name }}</dd>
+              </div>
+              <div>
+                <dt>Specialty</dt>
+                <dd>{{ doctor.specialty }}</dd>
+              </div>
+              <div>
+                <dt>Qualifications</dt>
+                <dd>{{ doctor.credentials }}</dd>
+              </div>
+              <div>
+                <dt>Experience</dt>
+                <dd>{{ doctor.years }} years</dd>
+              </div>
+              <div>
+                <dt>Initials</dt>
+                <dd>{{ doctor.initials }}</dd>
+              </div>
+              <div>
+                <dt>Tone</dt>
+                <dd>{{ doctor.tone }}</dd>
+              </div>
+              <div>
+                <dt>Order</dt>
+                <dd>{{ doctor.order ?? 0 }}</dd>
+              </div>
+              <div>
+                <dt>Slug</dt>
+                <dd class="admin-path">{{ doctor.slug || doctor.id }}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="admin-detail-block">
+            <h2>Bio</h2>
+            <p>{{ doctor.bio }}</p>
+          </section>
+
+          @if (doctor.focus.length) {
+            <section class="admin-detail-block">
+              <h2>Focus areas</h2>
+              <ul class="admin-detail-tags">
+                @for (item of doctor.focus; track item) {
+                  <li>{{ item }}</li>
                 }
-              </span>
-            </td>
-            <td>
-              <div>{{ item.name }}</div>
-              <div class="meta">{{ item.credentials }}@if (item.years > 0) { · {{ item.years }} yrs}</div>
-            </td>
-            <td>{{ item.specialty }}</td>
-            <td>
-              <div>{{ item.days }}</div>
-              @if (item.hours) {
-                <div class="meta">{{ item.hours }}</div>
-              }
-            </td>
-            <td>{{ item.appointmentPhone || '—' }}</td>
-            <td>
-              <span class="admin-badge" [class.is-on]="item.active !== false" [class.is-off]="item.active === false">
-                {{ item.active === false ? ('admin.hidden' | t) : ('admin.active' | t) }}
-              </span>
-            </td>
-            <td class="admin-actions">
-              <button type="button" class="btn-edit" (click)="startEdit(item)">{{ 'admin.edit' | t }}</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
-            </td>
+              </ul>
+            </section>
+          }
+
+          <section class="admin-detail-block">
+            <h2>Consultation</h2>
+            <dl class="admin-detail-meta">
+              <div>
+                <dt>Days</dt>
+                <dd>{{ doctor.days }}</dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd>{{ doctor.hours || '—' }}</dd>
+              </div>
+              <div>
+                <dt>Appointment phone</dt>
+                <dd>{{ doctor.appointmentPhone || '—' }}</dd>
+              </div>
+              <div>
+                <dt>Phone link</dt>
+                <dd class="admin-path">{{ doctor.appointmentPhoneHref || '—' }}</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <header class="admin-page-head">
+      <h1>{{ 'admin.doctorsTitle' | t }}</h1>
+      <p class="lede">{{ 'admin.doctorsLede' | t }}</p>
+    </header>
+
+    <div class="admin-toolbar">
+      <button type="button" class="btn-add" (click)="startCreate()">{{ 'admin.addDoctor' | t }}</button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>{{ 'admin.photo' | t }}</th>
+            <th>{{ 'admin.name' | t }}</th>
+            <th>{{ 'admin.specialty' | t }}</th>
+            <th>{{ 'admin.daysHours' | t }}</th>
+            <th>{{ 'admin.active' | t }}</th>
+            <th>{{ 'admin.actions' | t }}</th>
           </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr class="admin-row-clickable" (click)="openDetails(item)">
+              <td>
+                <span class="admin-avatar" [attr.data-tone]="item.tone">
+                  @if (doctorPrimaryPhoto(item); as primary) {
+                    <img
+                      appLightbox
+                      class="admin-thumb admin-thumb-round"
+                      [src]="primary | mediaUrl"
+                      [alt]="item.name"
+                    />
+                  } @else {
+                    <img
+                      class="admin-thumb admin-thumb-round doctor-placeholder"
+                      [src]="doctorPlaceholder"
+                      [alt]="''"
+                      aria-hidden="true"
+                    />
+                    <span class="admin-avatar-letters">{{ item.initials }}</span>
+                  }
+                </span>
+              </td>
+              <td>
+                <div>{{ item.name }}</div>
+                <div class="meta">{{ item.credentials }}@if (item.years > 0) { · {{ item.years }} yrs}</div>
+              </td>
+              <td>{{ item.specialty }}</td>
+              <td>
+                <div>{{ item.days }}</div>
+                @if (item.hours) {
+                  <div class="meta">{{ item.hours }}</div>
+                }
+              </td>
+              <td>
+                <span class="admin-badge" [class.is-on]="item.active !== false" [class.is-off]="item.active === false">
+                  {{ item.active === false ? ('admin.hidden' | t) : ('admin.active' | t) }}
+                </span>
+              </td>
+              <td class="admin-actions" (click)="$event.stopPropagation()">
+                <app-admin-icon-btn icon="view" tone="btn-info" label="View details" (pressed)="openDetails(item)" />
+                <app-admin-icon-btn icon="edit" tone="btn-edit" [label]="'admin.edit' | t" (pressed)="startEdit(item)" />
+                <app-admin-icon-btn
+                  icon="delete"
+                  tone="btn-danger"
+                  [label]="'admin.delete' | t"
+                  (pressed)="remove(item)"
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>
 
 @if (formOpen()) {
@@ -81,21 +211,47 @@
       }
 
       <form class="admin-form" [formGroup]="form" (ngSubmit)="save()">
-        <div class="upload-block">
+        <div class="upload-block" [class.is-uploading]="uploading()">
           <label>
-            Profile photo
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" (change)="onPhotoSelected($event)" />
+            Profile photos
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              multiple
+              (change)="onPhotosSelected($event)"
+              [disabled]="uploading() || photosRemaining() === 0"
+            />
           </label>
-          <p class="upload-hint">JPEG, PNG, WebP, or GIF · max 5 MB. Initials are used if no photo is set.</p>
+          <p class="upload-hint">
+            JPEG, PNG, WebP, or GIF · max 10 MB each · up to {{ maxPhotos }} photos.
+            First photo is the cover. Initials are used if none are set.
+          </p>
           @if (uploading()) {
-            <p class="upload-hint">Uploading…</p>
+            @if (uploadLabel()) {
+              <p class="upload-hint">{{ uploadLabel() }}</p>
+            }
+            <app-upload-progress [percent]="uploadPercent()" [phase]="uploadPhase()" />
           }
-          @if (form.controls.photo.value) {
-            <div class="upload-preview upload-preview-avatar">
-              <img [src]="form.controls.photo.value | mediaUrl" alt="Doctor photo preview" />
-              <div class="admin-actions">
-                <button type="button" class="btn-muted" (click)="clearPhoto()">Remove photo</button>
-              </div>
+          @if (photos().length) {
+            <div class="admin-photo-grid">
+              @for (src of photos(); track src; let i = $index) {
+                <div class="admin-photo-tile" [class.is-primary]="i === 0">
+                  <img appLightbox [src]="src | mediaUrl" [alt]="'Doctor photo ' + (i + 1)" />
+                  @if (i === 0) {
+                    <span class="admin-photo-badge">Cover</span>
+                  }
+                  <div class="admin-photo-tile-actions">
+                    @if (i > 0) {
+                      <button type="button" class="btn-muted" (click)="setPrimaryPhoto(i)" [disabled]="uploading()">
+                        Make cover
+                      </button>
+                    }
+                    <button type="button" class="btn-danger" (click)="removePhoto(i)" [disabled]="uploading()">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              }
             </div>
           }
         </div>
@@ -110,7 +266,8 @@
           <label>Appointment phone <input formControlName="appointmentPhone" placeholder="+91 98765 43210" /></label>
           <label>Phone link <input formControlName="appointmentPhoneHref" placeholder="tel:+919876543210" /></label>
           <label>Initials <input formControlName="initials" /></label>
-          <label>Tone
+          <label
+            >Tone
             <select formControlName="tone">
               @for (tone of tones; track tone) {
                 <option [value]="tone">{{ tone }}</option>

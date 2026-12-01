@@ -13,6 +13,7 @@ import { forkJoin } from 'rxjs';
 import { AuthService } from '../../../core/auth.service';
 import { Banner, ClinicService, Doctor, Enquiry } from '../../../core/clinic.models';
 import { ContentService } from '../../../core/content.service';
+import { isStandaloneServiceSlug } from '../../../core/standalone-services';
 import { TPipe } from '../../../core/t.pipe';
 
 interface DashboardStats {
@@ -118,13 +119,17 @@ export class AdminDashboard {
     const specialtyValues = specialties.map((item) => item.value);
     const enquiryValues = statusOrder.map((key) => statusMap.get(key) || 0);
 
+    const listedServices = services.filter(
+      (item) => !isStandaloneServiceSlug(item.slug || item.id),
+    );
+
     this.stats.set({
       banners: banners.length,
       bannersActive: banners.filter((item) => item.active !== false).length,
       doctors: doctors.length,
       doctorsActive: doctors.filter((item) => item.active !== false).length,
-      services: services.length,
-      servicesActive: services.filter((item) => item.active !== false).length,
+      services: listedServices.length,
+      servicesActive: listedServices.filter((item) => item.active !== false).length,
       enquiries: enquiries.length,
       enquiriesNew: statusMap.get('new') || 0,
     });

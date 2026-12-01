@@ -31,8 +31,13 @@
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-edit" (click)="startEdit(item)">{{ 'admin.edit' | t }}</button>
-              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
+              <app-admin-icon-btn icon="edit" tone="btn-edit" [label]="'admin.edit' | t" (pressed)="startEdit(item)" />
+              <app-admin-icon-btn
+                icon="delete"
+                tone="btn-danger"
+                [label]="'admin.delete' | t"
+                (pressed)="remove(item)"
+              />
             </td>
           </tr>
         }

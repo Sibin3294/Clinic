@@ -2,16 +2,17 @@ const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
 const { env } = require('../config/env');
+const { cloudinaryEnabled } = require('../config/cloudinary');
 
 const uploadsDir = env.uploadsDir;
 
-if (!fs.existsSync(uploadsDir)) {
+if (!cloudinaryEnabled && !fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 const allowed = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
-const storage = multer.diskStorage({
+const diskStorage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadsDir),
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
@@ -26,9 +27,12 @@ const storage = multer.diskStorage({
   },
 });
 
+/** Keep under Cloudinary free-plan image upload limit (10 MB). */
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
 const upload = multer({
-  storage,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  storage: cloudinaryEnabled ? multer.memoryStorage() : diskStorage,
+  limits: { fileSize: MAX_IMAGE_BYTES },
   fileFilter: (_req, file, cb) => {
     if (!allowed.has(file.mimetype)) {
       cb(new Error('Only JPEG, PNG, WebP, or GIF images are allowed'));
@@ -38,4 +42,4 @@ const upload = multer({
   },
 });
 
-module.exports = { upload, uploadsDir };
+module.exports = { upload, uploadsDir, cloudinaryEnabled, MAX_IMAGE_BYTES };

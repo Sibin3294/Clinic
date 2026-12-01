@@ -1,15 +1,16 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { API_BASE } from '../../../core/api.config';
 import { ClinicProfile } from '../../../core/clinic.models';
 import { notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
 import { TPipe } from '../../../core/t.pipe';
+import { AdminIconBtn } from '../shared/admin-icon-btn';
 
 @Component({
   selector: 'app-clinic-admin',
-  imports: [ReactiveFormsModule, TPipe],
+  imports: [ReactiveFormsModule, TPipe, AdminIconBtn],
   templateUrl: './clinic-admin.html',
   styleUrl: '../admin.scss',
 })
@@ -17,6 +18,11 @@ export class ClinicAdmin {
   private readonly content = inject(ContentService);
   private readonly http = inject(HttpClient);
   private readonly fb = inject(FormBuilder);
+
+  readonly loading = signal(true);
+  readonly profile = signal<ClinicProfile | null>(null);
+  readonly formOpen = signal(false);
+  readonly formError = signal('');
 
   readonly form = this.fb.nonNullable.group({
     name: ['', Validators.required],
@@ -39,10 +45,52 @@ export class ClinicAdmin {
   });
 
   constructor() {
+    this.reload();
+  }
+
+  reload(): void {
+    this.loading.set(true);
     this.http.get<ClinicProfile>(`${API_BASE}/clinic`).subscribe({
-      next: (clinic) => this.patch(clinic),
-      error: () => notifyError('Could not load clinic profile'),
+      next: (clinic) => {
+        this.profile.set(clinic);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+        notifyError('Could not load clinic profile');
+      },
     });
+  }
+
+  startEdit(): void {
+    const clinic = this.profile();
+    if (!clinic) return;
+    this.formError.set('');
+    this.form.reset({
+      name: clinic.name,
+      city: clinic.city,
+      tagline: clinic.tagline,
+      lede: clinic.lede,
+      announcement: clinic.announcement,
+      phoneDisplay: clinic.phoneDisplay,
+      phoneHref: clinic.phoneHref,
+      whatsappDisplay: clinic.whatsappDisplay || '',
+      whatsappHref: clinic.whatsappHref || '',
+      email: clinic.email,
+      mapUrl: clinic.mapUrl || '',
+      facebookUrl: clinic.facebookUrl || '',
+      instagramUrl: clinic.instagramUrl || '',
+      addressLines: (clinic.addressLines || []).join('\n'),
+      notes: (clinic.notes || []).join('\n'),
+      departments: (clinic.departments || []).join('\n'),
+      hours: (clinic.hours || []).map((h) => `${h.days}|${h.time}`).join('\n'),
+    });
+    this.formOpen.set(true);
+  }
+
+  closeForm(): void {
+    this.formOpen.set(false);
+    this.formError.set('');
   }
 
   save(): void {
@@ -76,30 +124,16 @@ export class ClinicAdmin {
     };
 
     this.content.updateClinic(body).subscribe({
-      next: () => notifySuccess('Clinic profile saved'),
-      error: (err) => notifyError(err?.error?.message || 'Save failed'),
-    });
-  }
-
-  private patch(clinic: ClinicProfile): void {
-    this.form.patchValue({
-      name: clinic.name,
-      city: clinic.city,
-      tagline: clinic.tagline,
-      lede: clinic.lede,
-      announcement: clinic.announcement,
-      phoneDisplay: clinic.phoneDisplay,
-      phoneHref: clinic.phoneHref,
-      whatsappDisplay: clinic.whatsappDisplay || '',
-      whatsappHref: clinic.whatsappHref || '',
-      email: clinic.email,
-      mapUrl: clinic.mapUrl || '',
-      facebookUrl: clinic.facebookUrl || '',
-      instagramUrl: clinic.instagramUrl || '',
-      addressLines: (clinic.addressLines || []).join('\n'),
-      notes: (clinic.notes || []).join('\n'),
-      departments: (clinic.departments || []).join('\n'),
-      hours: (clinic.hours || []).map((h) => `${h.days}|${h.time}`).join('\n'),
+      next: (clinic) => {
+        this.profile.set(clinic);
+        this.closeForm();
+        notifySuccess('Clinic profile saved');
+      },
+      error: (err) => {
+        const msg = err?.error?.message || 'Save failed';
+        this.formError.set(msg);
+        notifyError(msg);
+      },
     });
   }
 }

@@ -181,9 +181,13 @@
         <div class="doctor-carousel-track" [style.transform]="doctorTrackTransform()">
           @for (doctor of carouselDoctors(); track doctor.id; let i = $index) {
             <article class="rail-card" aria-roledescription="slide" [attr.aria-label]="doctor.name">
-              <div class="rail-photo" [attr.data-tone]="doctor.tone" [class.has-photo]="!!doctor.photo">
-                @if (doctor.photo) {
-                  <img [src]="doctor.photo | mediaUrl" [alt]="doctor.name" />
+              <div
+                class="rail-photo"
+                [attr.data-tone]="doctor.tone"
+                [class.has-photo]="!!doctorPrimaryPhoto(doctor)"
+              >
+                @if (doctorPrimaryPhoto(doctor); as primary) {
+                  <img appLightbox [src]="primary | mediaUrl" [alt]="doctor.name" />
                 } @else {
                   <img class="doctor-placeholder" [src]="doctorPlaceholder" [alt]="''" aria-hidden="true" />
                   <span>{{ doctor.initials }}</span>
@@ -197,32 +201,15 @@
                   · {{ doctor.years }} {{ 'doctors.years' | t }}
                 }
               </p>
-              <p>{{ doctor.bio }}</p>
-              <dl class="doctor-meta">
-                <div>
-                  <dt>{{ 'doctors.daysLabel' | t }}</dt>
-                  <dd>{{ doctor.days }}</dd>
-                </div>
-                @if (doctor.hours) {
-                  <div>
-                    <dt>{{ 'doctors.hoursLabel' | t }}</dt>
-                    <dd>{{ doctor.hours }}</dd>
-                  </div>
-                }
-                @if (doctor.appointmentPhone) {
-                  <div>
-                    <dt>{{ 'doctors.phoneLabel' | t }}</dt>
-                    <dd>
-                      <a [href]="doctor.appointmentPhoneHref || ('tel:' + doctor.appointmentPhone)">
-                        {{ doctor.appointmentPhone }}
-                      </a>
-                    </dd>
-                  </div>
-                }
-              </dl>
-              <a class="text-link" [routerLink]="['/contact']" [queryParams]="{ doctor: doctor.id }">
-                {{ 'home.requestDoctor' | t }}
-              </a>
+              <p class="doctor-days">{{ doctor.days }}</p>
+              <div class="doctor-card-actions">
+                <a class="text-link" [routerLink]="['/doctors', doctor.slug || doctor.id]">
+                  {{ 'doctors.viewProfile' | t }}
+                </a>
+                <a class="text-link is-soft" [routerLink]="['/contact']" [queryParams]="{ doctor: doctor.id }">
+                  {{ 'home.requestDoctor' | t }}
+                </a>
+              </div>
             </article>
           }
         </div>

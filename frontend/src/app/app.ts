@@ -6,10 +6,11 @@ import { ContentService } from './core/content.service';
 import { LanguageService } from './core/language.service';
 import { TPipe } from './core/t.pipe';
 import { ContactIcon } from './shared/contact-icon';
+import { ImageLightbox } from './shared/image-lightbox';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe, ContactIcon],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe, ContactIcon, ImageLightbox],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

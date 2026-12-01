@@ -5,10 +5,13 @@ import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm
 import { ContentService } from '../../../core/content.service';
 import { MediaUrlPipe } from '../../../core/media-url.pipe';
 import { TPipe } from '../../../core/t.pipe';
+import { LightboxDirective } from '../../../shared/lightbox.directive';
+import { AdminIconBtn } from '../shared/admin-icon-btn';
+import { UploadProgress } from '../shared/upload-progress';
 
 @Component({
   selector: 'app-banners-admin',
-  imports: [ReactiveFormsModule, MediaUrlPipe, TPipe],
+  imports: [ReactiveFormsModule, MediaUrlPipe, TPipe, UploadProgress, AdminIconBtn, LightboxDirective],
   templateUrl: './banners-admin.html',
   styleUrl: '../admin.scss',
 })
@@ -21,6 +24,8 @@ export class BannersAdmin {
   readonly editingId = signal<string | null>(null);
   readonly formError = signal('');
   readonly uploading = signal(false);
+  readonly uploadPercent = signal(0);
+  readonly uploadPhase = signal<'upload' | 'processing'>('upload');
 
   readonly form = this.fb.nonNullable.group({
     src: ['', Validators.required],
@@ -75,16 +80,26 @@ export class BannersAdmin {
     }
 
     this.uploading.set(true);
+    this.uploadPercent.set(0);
+    this.uploadPhase.set('upload');
     this.formError.set('');
-    this.content.uploadImage(file).subscribe({
-      next: (res) => {
-        this.form.patchValue({ src: res.url });
+    this.content.uploadImageWithProgress(file).subscribe({
+      next: (event) => {
+        if (event.stage === 'progress') {
+          this.uploadPercent.set(event.percent);
+          this.uploadPhase.set(event.phase);
+          return;
+        }
+        this.form.patchValue({ src: event.url });
+        this.uploadPercent.set(100);
         this.uploading.set(false);
         input.value = '';
         notifySuccess('Image uploaded');
       },
       error: (err) => {
         this.uploading.set(false);
+        this.uploadPercent.set(0);
+        this.uploadPhase.set('upload');
         const msg = err?.error?.message || 'Upload failed';
         this.formError.set(msg);
         notifyError(msg);

@@ -40,13 +40,24 @@
               </span>
             </td>
             <td class="admin-actions">
-              <button type="button" class="btn-info" (click)="setStatus(item, 'contacted')">
-                {{ 'admin.markContacted' | t }}
-              </button>
-              <button type="button" class="btn-muted" (click)="setStatus(item, 'closed')">
-                {{ 'admin.close' | t }}
-              </button>
-              <button type="button" class="btn-danger" (click)="remove(item)">{{ 'admin.delete' | t }}</button>
+              <app-admin-icon-btn
+                icon="contacted"
+                tone="btn-info"
+                [label]="'admin.markContacted' | t"
+                (pressed)="setStatus(item, 'contacted')"
+              />
+              <app-admin-icon-btn
+                icon="close"
+                tone="btn-muted"
+                [label]="'admin.close' | t"
+                (pressed)="setStatus(item, 'closed')"
+              />
+              <app-admin-icon-btn
+                icon="delete"
+                tone="btn-danger"
+                [label]="'admin.delete' | t"
+                (pressed)="remove(item)"
+              />
             </td>
           </tr>
         } @empty {

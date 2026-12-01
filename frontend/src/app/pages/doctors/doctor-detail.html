@@ -1,0 +1,112 @@
+@if (doctor(); as doctor) {
+  <header class="page-hero wrap doctor-detail-hero">
+    <a class="doctor-back" routerLink="/doctors">← {{ 'doctors.backToList' | t }}</a>
+    <p class="kicker">{{ doctor.specialty }}</p>
+    <h1>{{ doctor.name }}</h1>
+    <p class="lede doctor-detail-credentials">
+      {{ doctor.credentials }}
+      @if (doctor.years > 0) {
+        · {{ doctor.years }} {{ 'doctors.years' | t }}
+      }
+    </p>
+  </header>
+
+  <section class="section wrap doctor-detail" aria-label="Doctor profile">
+    <div class="doctor-detail-grid">
+      <div class="doctor-detail-media">
+        <div
+          class="portrait"
+          [attr.data-tone]="doctor.tone"
+          [class.has-photo]="!!doctorPrimaryPhoto(doctor)"
+        >
+          @if (doctorPrimaryPhoto(doctor); as primary) {
+            <img
+              class="lightbox-trigger"
+              [src]="primary | mediaUrl"
+              [alt]="doctor.name"
+              (click)="openPhoto(0)"
+            />
+          } @else {
+            <img class="doctor-placeholder" [src]="doctorPlaceholder" [alt]="''" aria-hidden="true" />
+            <span class="portrait-initials">{{ doctor.initials }}</span>
+          }
+        </div>
+        @if (doctorPhotos(doctor).length > 1) {
+          <div class="doctor-photo-thumbs" aria-label="More photos">
+            @for (src of doctorPhotos(doctor); track src; let i = $index) {
+              <button
+                type="button"
+                class="doctor-photo-thumb"
+                [class.is-active]="i === 0"
+                (click)="openPhoto(i)"
+              >
+                <img [src]="src | mediaUrl" [alt]="doctor.name + ' photo ' + (i + 1)" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="doctor-detail-main">
+        <section class="doctor-detail-block">
+          <h2>{{ 'doctors.aboutTitle' | t }}</h2>
+          <p>{{ doctor.bio }}</p>
+        </section>
+
+        @if (doctor.focus.length) {
+          <section class="doctor-detail-block">
+            <h2>{{ 'doctors.focusTitle' | t }}</h2>
+            <ul class="tags">
+              @for (item of doctor.focus; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        <section class="doctor-detail-block">
+          <h2>{{ 'doctors.scheduleTitle' | t }}</h2>
+          <dl class="doctor-meta doctor-detail-meta">
+            <div>
+              <dt>{{ 'doctors.daysLabel' | t }}</dt>
+              <dd>{{ doctor.days }}</dd>
+            </div>
+            @if (doctor.hours) {
+              <div>
+                <dt>{{ 'doctors.hoursLabel' | t }}</dt>
+                <dd>{{ doctor.hours }}</dd>
+              </div>
+            }
+            @if (doctor.appointmentPhone) {
+              <div>
+                <dt>{{ 'doctors.phoneLabel' | t }}</dt>
+                <dd>
+                  <a [href]="doctor.appointmentPhoneHref || ('tel:' + doctor.appointmentPhone)">
+                    {{ doctor.appointmentPhone }}
+                  </a>
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <div class="doctor-detail-actions">
+          <a class="btn btn-dark" [routerLink]="['/contact']" [queryParams]="{ doctor: doctor.id }">
+            {{ 'doctors.request' | t }}
+          </a>
+          <a class="btn btn-light" routerLink="/doctors">{{ 'doctors.backToList' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else if (ready()) {
+  <header class="page-hero wrap">
+    <a class="doctor-back" routerLink="/doctors">← {{ 'doctors.backToList' | t }}</a>
+    <h1>{{ 'doctors.notFoundTitle' | t }}</h1>
+    <p class="lede">{{ 'doctors.notFoundLede' | t }}</p>
+  </header>
+} @else {
+  <header class="page-hero wrap">
+    <p class="lede">{{ 'doctors.loading' | t }}</p>
+  </header>
+}

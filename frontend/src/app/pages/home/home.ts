@@ -17,15 +17,17 @@ import { LanguageService } from '../../core/language.service';
 import { createLoopCarousel } from '../../core/loop-carousel';
 import { MediaUrlPipe } from '../../core/media-url.pipe';
 import { DOCTOR_PLACEHOLDER } from '../../core/doctor-placeholder';
+import { doctorPrimaryPhoto } from '../../core/doctor-photos';
 import { serviceImage } from '../../core/service-images';
 import { TPipe } from '../../core/t.pipe';
 import { CountUp } from '../../shared/count-up';
 import { ScrollReveal } from '../../shared/scroll-reveal.directive';
+import { LightboxDirective } from '../../shared/lightbox.directive';
 import { WhyIcon } from '../../shared/why-icon';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ScrollReveal, MediaUrlPipe, TPipe, WhyIcon, CountUp],
+  imports: [RouterLink, ScrollReveal, MediaUrlPipe, TPipe, WhyIcon, CountUp, LightboxDirective],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -33,6 +35,7 @@ export class Home {
   private readonly destroyRef = inject(DestroyRef);
   private readonly content = inject(ContentService);
   private readonly language = inject(LanguageService);
+  readonly doctorPrimaryPhoto = doctorPrimaryPhoto;
   readonly whyMithra = computed(() =>
     this.language.lang() === 'en' ? ABOUT_WHY_EN : ABOUT_WHY_ML,
   );

@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Doctor = require('../models/Doctor');
 const { requireAdmin } = require('../middleware/auth');
 const { asyncHandler } = require('../utils/asyncHandler');
@@ -20,6 +21,20 @@ router.get(
   asyncHandler(async (_req, res) => {
     const items = await Doctor.find().sort({ order: 1, name: 1 });
     res.json(items);
+  }),
+);
+
+router.get(
+  '/:id',
+  asyncHandler(async (req, res) => {
+    let item = await Doctor.findOne({ slug: req.params.id, active: true });
+    if (!item && mongoose.isValidObjectId(req.params.id)) {
+      item = await Doctor.findOne({ _id: req.params.id, active: true });
+    }
+    if (!item) {
+      return res.status(404).json({ message: 'Doctor not found' });
+    }
+    return res.json(item);
   }),
 );
 

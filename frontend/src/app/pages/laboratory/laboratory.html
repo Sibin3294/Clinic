@@ -4,6 +4,33 @@
   <p class="lede">{{ 'lab.subtitle' | t }}</p>
 </header>
 
+@if (images().length) {
+  <section class="section wrap lab-media" appReveal>
+    @if (primaryImage(); as primary) {
+      <img
+        class="lightbox-trigger"
+        [src]="primary | mediaUrl"
+        [alt]="laboratory()?.name || ('lab.title' | t)"
+        (click)="openImage(0)"
+      />
+    }
+    @if (images().length > 1) {
+      <div class="lab-photo-thumbs" aria-label="More lab photos">
+        @for (src of images(); track src; let i = $index) {
+          <button
+            type="button"
+            class="lab-photo-thumb"
+            [class.is-active]="i === 0"
+            (click)="openImage(i)"
+          >
+            <img [src]="src | mediaUrl" [alt]="(laboratory()?.name || 'Lab') + ' photo ' + (i + 1)" />
+          </button>
+        }
+      </div>
+    }
+  </section>
+}
+
 <section class="section wrap lab-lead" appReveal>
   <p>{{ 'lab.p1' | t }}</p>
   <p>{{ 'lab.p2' | t }}</p>
@@ -25,7 +52,7 @@
 <section class="section wrap lab-close" appReveal>
   <p class="lab-hours">{{ 'lab.hoursNote' | t }}</p>
   <div class="lab-actions">
-    <a class="btn btn-dark" routerLink="/contact" [queryParams]="{ department: 'ലബോറട്ടറി' }">
+    <a class="btn btn-dark" routerLink="/contact" [queryParams]="{ department: 'Laboratory' }">
       {{ 'lab.enquire' | t }}
     </a>
     <a class="btn btn-light" routerLink="/services">{{ 'lab.allServices' | t }}</a>

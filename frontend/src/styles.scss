@@ -828,6 +828,23 @@ address {
   color: var(--pine) !important;
 }
 
+.doctor-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.doctor-card-actions .text-link.is-soft {
+  color: var(--ink-soft);
+  border-bottom-color: color-mix(in srgb, var(--ink-soft) 35%, transparent);
+}
+
+img.lightbox-trigger {
+  cursor: zoom-in;
+}
+
 .doctor-meta {
   margin: 0.15rem 0 0;
   display: grid;

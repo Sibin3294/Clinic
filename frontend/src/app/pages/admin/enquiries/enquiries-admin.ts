@@ -3,10 +3,11 @@ import { Enquiry } from '../../../core/clinic.models';
 import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
 import { TPipe } from '../../../core/t.pipe';
+import { AdminIconBtn } from '../shared/admin-icon-btn';
 
 @Component({
   selector: 'app-enquiries-admin',
-  imports: [TPipe],
+  imports: [TPipe, AdminIconBtn],
   templateUrl: './enquiries-admin.html',
   styleUrl: '../admin.scss',
 })

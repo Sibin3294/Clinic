@@ -35,8 +35,16 @@ services:
           name: clinic-web
           type: web
           property: url
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: mithra-clinic
       - key: UPLOADS_DIR
-        # rootDir is backend → project root is already backend/
+        # Local fallback only if Cloudinary is not configured
         value: /opt/render/project/src/uploads
 
   - type: web

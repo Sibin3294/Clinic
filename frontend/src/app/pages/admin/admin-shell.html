@@ -37,18 +37,12 @@
         <a routerLink="/admin/banners" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.banners' | t }}</a>
         <a routerLink="/admin/doctors" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.doctors' | t }}</a>
         <a routerLink="/admin/services" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.services' | t }}</a>
+        <a routerLink="/admin/labs" routerLinkActive="is-active" (click)="closeMenu()">Labs</a>
+        <a routerLink="/admin/pharmacy" routerLinkActive="is-active" (click)="closeMenu()">Pharmacy</a>
         <a routerLink="/admin/clinic" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.clinic' | t }}</a>
         <a routerLink="/admin/enquiries" routerLinkActive="is-active" (click)="closeMenu()">{{ 'admin.enquiries' | t }}</a>
       </nav>
       <div class="admin-nav-foot">
-        <button
-          type="button"
-          class="lang-switch admin-lang-switch"
-          (click)="toggleLanguage()"
-          [attr.aria-label]="'lang.switchAria' | t"
-        >
-          {{ 'lang.switch' | t }}
-        </button>
         <p>{{ admin()?.email }}</p>
         <a routerLink="/" (click)="closeMenu()">{{ 'admin.viewSite' | t }}</a>
         <button type="button" class="btn-logout" (click)="logout()">{{ 'admin.logout' | t }}</button>

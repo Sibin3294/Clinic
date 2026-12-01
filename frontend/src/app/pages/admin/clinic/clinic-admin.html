@@ -4,36 +4,114 @@
     <p class="lede">{{ 'admin.clinicLede' | t }}</p>
   </header>
 
-  <form class="admin-form" [formGroup]="form" (ngSubmit)="save()">
-    <h2>{{ 'admin.profileDetails' | t }}</h2>
-    <div class="grid">
-      <label>{{ 'admin.name' | t }} <input formControlName="name" /></label>
-      <label>{{ 'admin.city' | t }} <input formControlName="city" /></label>
-      <label>{{ 'admin.tagline' | t }} <input formControlName="tagline" /></label>
+  @if (loading()) {
+    <p class="admin-msg">Loading…</p>
+  } @else if (profile(); as clinic) {
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Profile</th>
+            <th>Contact</th>
+            <th>Location & hours</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="enquiry-detail">
+                <strong>{{ clinic.name }}</strong>
+                <div class="meta">{{ clinic.city }}</div>
+                <div class="note">{{ clinic.tagline }}</div>
+                <div class="meta">{{ clinic.announcement }}</div>
+              </div>
+            </td>
+            <td>
+              <div class="enquiry-detail">
+                <div>{{ clinic.phoneDisplay }}</div>
+                <div class="meta">{{ clinic.email }}</div>
+                @if (clinic.whatsappDisplay) {
+                  <div class="meta">WhatsApp {{ clinic.whatsappDisplay }}</div>
+                }
+              </div>
+            </td>
+            <td>
+              <div class="enquiry-detail">
+                @for (line of clinic.addressLines; track line) {
+                  <div class="meta">{{ line }}</div>
+                }
+                @for (hour of clinic.hours; track hour.days) {
+                  <div class="note">{{ hour.days }} · {{ hour.time }}</div>
+                }
+              </div>
+            </td>
+            <td class="admin-actions">
+              <app-admin-icon-btn icon="edit" tone="btn-edit" [label]="'admin.edit' | t" (pressed)="startEdit()" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <label>{{ 'admin.announcement' | t }} <input formControlName="announcement" /></label>
-    <label>{{ 'admin.lede' | t }} <textarea formControlName="lede"></textarea></label>
-
-    <h2>{{ 'admin.contactSocial' | t }}</h2>
-    <p class="lede">{{ 'admin.contactSocialLede' | t }}</p>
-    <div class="grid">
-      <label>Phone display <input formControlName="phoneDisplay" placeholder="+91 98765 43210" /></label>
-      <label>Phone link <input formControlName="phoneHref" placeholder="tel:+919876543210" /></label>
-      <label>WhatsApp display <input formControlName="whatsappDisplay" placeholder="+91 98765 43210" /></label>
-      <label>WhatsApp link <input formControlName="whatsappHref" placeholder="https://wa.me/919876543210" /></label>
-      <label>{{ 'admin.email' | t }} <input formControlName="email" placeholder="hello@mithraclinic.example" /></label>
-      <label>Google Maps URL <input formControlName="mapUrl" placeholder="https://maps.google.com/?q=..." /></label>
-      <label>Facebook URL <input formControlName="facebookUrl" placeholder="https://www.facebook.com/..." /></label>
-      <label>Instagram URL <input formControlName="instagramUrl" placeholder="https://www.instagram.com/..." /></label>
-    </div>
-
-    <h2>{{ 'admin.locationHours' | t }}</h2>
-    <label>Address lines (one per line) <textarea formControlName="addressLines"></textarea></label>
-    <label>Hours (one per line as Days|Time) <textarea formControlName="hours"></textarea></label>
-    <label>Notes (one per line) <textarea formControlName="notes"></textarea></label>
-    <label>Departments (one per line) <textarea formControlName="departments"></textarea></label>
-    <div class="admin-actions">
-      <button type="submit" class="btn-save">{{ 'admin.saveProfile' | t }}</button>
-    </div>
-  </form>
+  } @else {
+    <p class="admin-msg">Clinic profile not found.</p>
+  }
 </div>
+
+@if (formOpen()) {
+  <div class="admin-modal-backdrop" (click)="closeForm()" role="presentation">
+    <div
+      class="admin-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'admin.clinicTitle' | t"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="admin-modal-head">
+        <h2>{{ 'admin.edit' | t }} · {{ 'admin.clinicTitle' | t }}</h2>
+        <button type="button" class="admin-modal-close" (click)="closeForm()" [attr.aria-label]="'admin.close' | t">
+          ×
+        </button>
+      </div>
+
+      @if (formError()) {
+        <p class="admin-msg error">{{ formError() }}</p>
+      }
+
+      <form class="admin-form" [formGroup]="form" (ngSubmit)="save()">
+        <p class="admin-form-section">{{ 'admin.profileDetails' | t }}</p>
+        <div class="grid">
+          <label>{{ 'admin.name' | t }} <input formControlName="name" /></label>
+          <label>{{ 'admin.city' | t }} <input formControlName="city" /></label>
+          <label>{{ 'admin.tagline' | t }} <input formControlName="tagline" /></label>
+        </div>
+        <label>{{ 'admin.announcement' | t }} <input formControlName="announcement" /></label>
+        <label>{{ 'admin.lede' | t }} <textarea formControlName="lede"></textarea></label>
+
+        <p class="admin-form-section">{{ 'admin.contactSocial' | t }}</p>
+        <p class="lede">{{ 'admin.contactSocialLede' | t }}</p>
+        <div class="grid">
+          <label>Phone display <input formControlName="phoneDisplay" placeholder="+91 98765 43210" /></label>
+          <label>Phone link <input formControlName="phoneHref" placeholder="tel:+919876543210" /></label>
+          <label>WhatsApp display <input formControlName="whatsappDisplay" placeholder="+91 98765 43210" /></label>
+          <label>WhatsApp link <input formControlName="whatsappHref" placeholder="https://wa.me/919876543210" /></label>
+          <label>{{ 'admin.email' | t }} <input formControlName="email" placeholder="hello@mithraclinic.example" /></label>
+          <label>Google Maps URL <input formControlName="mapUrl" placeholder="https://maps.google.com/?q=..." /></label>
+          <label>Facebook URL <input formControlName="facebookUrl" placeholder="https://www.facebook.com/..." /></label>
+          <label>Instagram URL <input formControlName="instagramUrl" placeholder="https://www.instagram.com/..." /></label>
+        </div>
+
+        <p class="admin-form-section">{{ 'admin.locationHours' | t }}</p>
+        <label>Address lines (one per line) <textarea formControlName="addressLines"></textarea></label>
+        <label>Hours (one per line as Days|Time) <textarea formControlName="hours"></textarea></label>
+        <label>Notes (one per line) <textarea formControlName="notes"></textarea></label>
+        <label>Departments (one per line) <textarea formControlName="departments"></textarea></label>
+
+        <div class="admin-actions">
+          <button type="button" class="btn-muted" (click)="closeForm()">{{ 'admin.cancel' | t }}</button>
+          <button type="submit" class="btn-save">{{ 'admin.saveProfile' | t }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

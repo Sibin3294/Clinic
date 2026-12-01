@@ -41,6 +41,7 @@
         <a routerLink="/doctors" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.doctors' | t }}</a>
         <a routerLink="/services" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.services' | t }}</a>
         <a routerLink="/laboratory" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.laboratory' | t }}</a>
+        <a routerLink="/pharmacy" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.pharmacy' | t }}</a>
         <a routerLink="/sadaram" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.sadaram' | t }}</a>
         <a routerLink="/gallery" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.gallery' | t }}</a>
         <a routerLink="/contact" routerLinkActive="is-active" (click)="closeMenu()">{{ 'nav.contact' | t }}</a>
@@ -56,6 +57,8 @@
 <main id="main" [class.admin-main]="isAdminArea()">
   <router-outlet />
 </main>
+
+<app-image-lightbox />
 
 @if (!isAdminArea()) {
   <footer class="footer">

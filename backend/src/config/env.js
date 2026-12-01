@@ -28,6 +28,12 @@ const env = {
   adminPassword: process.env.ADMIN_PASSWORD || 'myclinic@123',
   corsOrigins: parseCorsOrigins(process.env.CORS_ORIGIN),
   uploadsDir: process.env.UPLOADS_DIR || path.join(__dirname, '../../uploads'),
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+    apiKey: process.env.CLOUDINARY_API_KEY || '',
+    apiSecret: process.env.CLOUDINARY_API_SECRET || '',
+    folder: process.env.CLOUDINARY_FOLDER || 'mithra-clinic',
+  },
 };
 
 module.exports = { env };

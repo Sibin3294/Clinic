@@ -41,6 +41,6 @@ export class LanguageService {
     } catch {
       /* ignore */
     }
-    return 'ml';
+    return 'en';
   }
 }

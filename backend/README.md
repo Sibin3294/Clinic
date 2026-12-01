@@ -36,6 +36,6 @@ Admin (Bearer token)
 - CRUD `/api/banners`, `/api/doctors`, `/api/services`
 - `PUT /api/clinic`
 - `GET|PATCH|DELETE /api/enquiries`
-- `POST /api/uploads` (multipart field `image`) → `{ url: "/uploads/..." }`
-
-Uploaded files are served from `/uploads`.
+- `POST /api/uploads` (multipart field `image`) → `{ url }`  
+  With Cloudinary configured, `url` is a `https://res.cloudinary.com/...` CDN link stored in MongoDB.  
+  Without Cloudinary, files are saved under `uploads/` and `url` is `/uploads/...`.

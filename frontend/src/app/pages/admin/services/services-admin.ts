@@ -3,11 +3,13 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClinicService } from '../../../core/clinic.models';
 import { confirmDelete, notifyError, notifySuccess } from '../../../core/confirm-dialog';
 import { ContentService } from '../../../core/content.service';
+import { isStandaloneServiceSlug } from '../../../core/standalone-services';
 import { TPipe } from '../../../core/t.pipe';
+import { AdminIconBtn } from '../shared/admin-icon-btn';
 
 @Component({
   selector: 'app-services-admin',
-  imports: [ReactiveFormsModule, TPipe],
+  imports: [ReactiveFormsModule, TPipe, AdminIconBtn],
   templateUrl: './services-admin.html',
   styleUrl: '../admin.scss',
 })
@@ -37,7 +39,8 @@ export class ServicesAdmin {
 
   reload(): void {
     this.content.listServicesAdmin().subscribe({
-      next: (items) => this.items.set(items),
+      next: (items) =>
+        this.items.set(items.filter((item) => !isStandaloneServiceSlug(item.slug || item.id))),
       error: () => notifyError('Could not load services'),
     });
   }

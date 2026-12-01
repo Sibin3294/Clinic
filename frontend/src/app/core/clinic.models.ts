@@ -50,6 +50,8 @@ export interface Doctor {
   initials: string;
   tone: 'pine' | 'copper' | 'gold' | 'clay' | 'ink' | 'sage';
   photo?: string;
+  /** Up to 5 profile images. `photo` stays the primary/cover image. */
+  photos?: string[];
   active?: boolean;
   order?: number;
 }
@@ -64,6 +66,9 @@ export interface ClinicService {
   includes: string[];
   suitedFor: string;
   duration: string;
+  image?: string;
+  /** Up to 5 images. `image` stays the primary/cover image. */
+  images?: string[];
   active?: boolean;
   order?: number;
 }

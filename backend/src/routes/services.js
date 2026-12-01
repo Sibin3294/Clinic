@@ -15,6 +15,21 @@ router.get(
 );
 
 router.get(
+  '/standalone/:slug',
+  asyncHandler(async (req, res) => {
+    const allowed = new Set(['laboratory', 'pharmacy']);
+    if (!allowed.has(req.params.slug)) {
+      return res.status(404).json({ message: 'Not found' });
+    }
+    const item = await Service.findOne({ slug: req.params.slug });
+    if (!item) {
+      return res.status(404).json({ message: 'Service not found' });
+    }
+    return res.json(item);
+  }),
+);
+
+router.get(
   '/all',
   requireAdmin,
   asyncHandler(async (_req, res) => {

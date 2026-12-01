@@ -18,6 +18,11 @@ export const routes: Routes = [
     title: 'ഡോക്ടർമാർ · മിത്ര ക്ലിനിക്',
   },
   {
+    path: 'doctors/:slug',
+    loadComponent: () => import('./pages/doctors/doctor-detail').then((m) => m.DoctorDetail),
+    title: 'ഡോക്ടർ · മിത്ര ക്ലിനിക്',
+  },
+  {
     path: 'services',
     loadComponent: () => import('./pages/services/services').then((m) => m.ServicesPage),
     title: 'സേവനങ്ങൾ · മിത്ര ക്ലിനിക്',
@@ -26,6 +31,11 @@ export const routes: Routes = [
     path: 'laboratory',
     loadComponent: () => import('./pages/laboratory/laboratory').then((m) => m.Laboratory),
     title: 'ലബോറട്ടറി · മിത്ര ക്ലിനിക്',
+  },
+  {
+    path: 'pharmacy',
+    loadComponent: () => import('./pages/pharmacy/pharmacy').then((m) => m.Pharmacy),
+    title: 'ഫാർമസി · മിത്ര ക്ലിനിക്',
   },
   {
     path: 'sadaram',
@@ -71,6 +81,16 @@ export const routes: Routes = [
         path: 'services',
         loadComponent: () => import('./pages/admin/services/services-admin').then((m) => m.ServicesAdmin),
         title: 'Services · Admin',
+      },
+      {
+        path: 'labs',
+        loadComponent: () => import('./pages/admin/labs/labs-admin').then((m) => m.LabsAdmin),
+        title: 'Labs · Admin',
+      },
+      {
+        path: 'pharmacy',
+        loadComponent: () => import('./pages/admin/pharmacy/pharmacy-admin').then((m) => m.PharmacyAdmin),
+        title: 'Pharmacy · Admin',
       },
       {
         path: 'clinic',

@@ -1,6 +1,9 @@
 import { Banner, ClinicProfile, ClinicService, Doctor } from '../clinic.models';
 
-/** English overlays for public CMS content (keyed by slug / stable fields). */
+/**
+ * English reference copy for CMS fields (seed/admin default language).
+ * Public Malayalam overlays live in content-ml.ts.
+ */
 export const CLINIC_EN: Partial<ClinicProfile> = {
   name: 'Mithra Clinic',
   city: 'Koothali, Perambra',
@@ -54,7 +57,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-anil-kumar': {
     name: 'Dr. Anil Kumar',
     specialty: 'General medicine',
-    bio: 'Consultation for fever, cold, cough, digestive issues, and lifestyle diseases.',
+    bio: 'Consultation for fever, cold, cough, digestive issues, and lifestyle diseases. Focused on clear diagnosis, practical treatment plans, and follow-up advice for everyday health concerns.',
     days: 'Monday – Saturday',
     hours: '8:00 am – 1:00 pm',
     focus: ['Fever & infections', 'Lifestyle diseases', 'General check-ups'],
@@ -62,7 +65,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-priya-nair': {
     name: 'Dr. Priya Nair',
     specialty: 'Paediatrics',
-    bio: 'Child fever, growth monitoring, vaccination, and nutrition guidance.',
+    bio: 'Child fever, growth monitoring, vaccination, and nutrition guidance. Supports parents with age-appropriate care plans and early developmental check-ins.',
     days: 'Monday, Wednesday, Friday',
     hours: '4:00 pm – 7:00 pm',
     focus: ['Childhood fever', 'Vaccination', 'Growth monitoring'],
@@ -70,7 +73,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-ramesh-menon': {
     name: 'Dr. Ramesh Menon',
     specialty: 'Orthopaedics',
-    bio: 'Bone, joint, and back-pain assessment with treatment guidance for sports injuries.',
+    bio: 'Bone, joint, and back-pain assessment with treatment guidance for sports injuries. Helps patients understand recovery options and when further imaging is needed.',
     days: 'Tuesday, Thursday, Saturday',
     hours: '10:00 am – 1:00 pm',
     focus: ['Joint pain', 'Back pain', 'Sports injury'],
@@ -78,7 +81,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-sneha-thomas': {
     name: 'Dr. Sneha Thomas',
     specialty: 'Gynaecology',
-    bio: 'Antenatal care, women’s health concerns, and menstrual health consultations.',
+    bio: 'Antenatal care, women’s health concerns, and menstrual health consultations. Provides attentive guidance across pregnancy follow-ups and common gynaecology needs.',
     days: 'Monday – Friday',
     hours: '5:00 pm – 8:00 pm',
     focus: ['Antenatal care', 'Women’s health', 'Follow-up care'],
@@ -86,7 +89,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-fazil-rahman': {
     name: 'Dr. Fazil Rahman',
     specialty: 'ENT',
-    bio: 'Ear, nose, and throat concerns including sinus and hearing issues.',
+    bio: 'Ear, nose, and throat concerns including sinus and hearing issues. Focuses on careful examination and stepwise treatment for recurring ENT complaints.',
     days: 'Tuesday, Friday, Saturday',
     hours: '9:00 am – 12:00 pm',
     focus: ['Sinus', 'Throat pain', 'Hearing review'],
@@ -94,7 +97,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-lakshmi-devi': {
     name: 'Dr. Lakshmi Devi',
     specialty: 'Dermatology',
-    bio: 'Skin allergy, acne, hair fall, and common skin infections.',
+    bio: 'Skin allergy, acne, hair fall, and common skin infections. Offers practical skincare plans suited to local climate and day-to-day routines.',
     days: 'Wednesday, Saturday',
     hours: '3:30 pm – 6:30 pm',
     focus: ['Skin allergy', 'Acne', 'Hair care'],
@@ -102,7 +105,7 @@ export const DOCTOR_EN: Record<string, Partial<Doctor>> = {
   'dr-vijay-krishnan': {
     name: 'Dr. Vijay Krishnan',
     specialty: 'Cardiology',
-    bio: 'Heart-related concerns, blood pressure review, ECG interpretation, and heart-health advice.',
+    bio: 'Heart-related concerns, blood pressure review, ECG interpretation, and heart-health advice. Helps patients understand risk factors and next steps for ongoing care.',
     days: 'Monday, Thursday',
     hours: '10:00 am – 1:00 pm',
     focus: ['Blood pressure', 'ECG', 'Heart health'],

@@ -5,13 +5,14 @@ import {
   ElementRef,
   NgZone,
   OnDestroy,
+  computed,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import Swiper from 'swiper';
-import { Autoplay, EffectCoverflow, Navigation, Pagination } from 'swiper/modules';
+import { Autoplay, EffectCoverflow, Navigation } from 'swiper/modules';
 import { GALLERY_IMAGES } from '../../core/gallery-images';
 import { TPipe } from '../../core/t.pipe';
 import { ScrollReveal } from '../../shared/scroll-reveal.directive';
@@ -27,10 +28,12 @@ export class Gallery implements AfterViewInit, OnDestroy {
   private readonly zone = inject(NgZone);
 
   readonly slides = GALLERY_IMAGES;
-  /** Use a rich set for the 3D stage; grid still shows every photo. */
-  readonly featured = this.slides.slice(0, Math.min(18, this.slides.length));
+  readonly featured = this.slides.slice(0, Math.min(12, this.slides.length));
   readonly Math = Math;
   readonly featuredIndex = signal(0);
+  readonly featuredProgress = computed(() =>
+    this.featured.length ? ((this.featuredIndex() + 1) / this.featured.length) * 100 : 0,
+  );
 
   private readonly featuredHost = viewChild<ElementRef<HTMLElement>>('featuredHost');
   private readonly gridHost = viewChild<ElementRef<HTMLElement>>('gridHost');
@@ -62,6 +65,18 @@ export class Gallery implements AfterViewInit, OnDestroy {
     this.openAt(this.featuredIndex());
   }
 
+  isTall(index: number): boolean {
+    return index % 7 === 0 || index % 11 === 3;
+  }
+
+  isWide(index: number): boolean {
+    return index % 9 === 2;
+  }
+
+  paddedIndex(index: number): string {
+    return String(index + 1).padStart(2, '0');
+  }
+
   private initSwiper(): void {
     const el = this.featuredHost()?.nativeElement;
     if (!el || this.featured.length === 0) {
@@ -71,31 +86,27 @@ export class Gallery implements AfterViewInit, OnDestroy {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.swiper = new Swiper(el, {
-      modules: [Navigation, Pagination, Autoplay, EffectCoverflow],
+      modules: [Navigation, Autoplay, EffectCoverflow],
       effect: 'coverflow',
       grabCursor: true,
       centeredSlides: true,
       slidesPerView: 'auto',
       loop: this.featured.length > 3,
-      speed: reduceMotion ? 0 : 780,
+      speed: reduceMotion ? 0 : 720,
       coverflowEffect: {
-        rotate: 36,
-        stretch: -28,
-        depth: 180,
-        modifier: 1.05,
-        slideShadows: true,
+        rotate: 18,
+        stretch: -18,
+        depth: 160,
+        modifier: 1,
+        slideShadows: false,
       },
       autoplay: reduceMotion
         ? false
         : {
-            delay: 3800,
+            delay: 4200,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           },
-      pagination: {
-        el: el.querySelector('.swiper-pagination') as HTMLElement,
-        clickable: true,
-      },
       navigation: {
         nextEl: el.querySelector('.swiper-button-next') as HTMLElement,
         prevEl: el.querySelector('.swiper-button-prev') as HTMLElement,
@@ -103,20 +114,20 @@ export class Gallery implements AfterViewInit, OnDestroy {
       breakpoints: {
         0: {
           coverflowEffect: {
-            rotate: 18,
-            stretch: -12,
-            depth: 120,
+            rotate: 10,
+            stretch: -8,
+            depth: 110,
             modifier: 1,
-            slideShadows: true,
+            slideShadows: false,
           },
         },
         760: {
           coverflowEffect: {
-            rotate: 36,
-            stretch: -28,
-            depth: 180,
-            modifier: 1.05,
-            slideShadows: true,
+            rotate: 18,
+            stretch: -18,
+            depth: 160,
+            modifier: 1,
+            slideShadows: false,
           },
         },
       },
@@ -139,8 +150,8 @@ export class Gallery implements AfterViewInit, OnDestroy {
       children: 'a',
       pswpModule: () => import('photoswipe'),
       showHideAnimationType: 'zoom',
-      bgOpacity: 0.92,
-      padding: { top: 24, bottom: 24, left: 16, right: 16 },
+      bgOpacity: 0.94,
+      padding: { top: 28, bottom: 28, left: 18, right: 18 },
       wheelToZoom: true,
       imageClickAction: 'zoom',
       tapAction: 'zoom',

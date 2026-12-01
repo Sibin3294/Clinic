@@ -10,13 +10,15 @@ import {
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../core/content.service';
 import { DOCTOR_PLACEHOLDER } from '../../core/doctor-placeholder';
+import { doctorPrimaryPhoto } from '../../core/doctor-photos';
 import { createLoopCarousel } from '../../core/loop-carousel';
 import { MediaUrlPipe } from '../../core/media-url.pipe';
 import { TPipe } from '../../core/t.pipe';
+import { LightboxDirective } from '../../shared/lightbox.directive';
 
 @Component({
   selector: 'app-doctors',
-  imports: [RouterLink, MediaUrlPipe, TPipe],
+  imports: [RouterLink, MediaUrlPipe, TPipe, LightboxDirective],
   templateUrl: './doctors.html',
   styleUrl: './doctors.scss',
 })
@@ -27,6 +29,7 @@ export class Doctors {
 
   readonly specialty = signal('All');
   readonly doctors = this.content.doctors;
+  readonly doctorPrimaryPhoto = doctorPrimaryPhoto;
   readonly filters = computed(() => ['All', ...new Set(this.doctors().map((doctor) => doctor.specialty))]);
   readonly visible = computed(() => {
     const selected = this.specialty();

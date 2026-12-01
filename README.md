@@ -52,7 +52,7 @@ Dev server proxies `/api` to the backend.
 - Clinic profile (hours, contact, departments)
 - Enquiries from the contact form
 
-Uploaded images are stored in `backend/uploads` and served at `/uploads/...`.
+Uploaded images go to **Cloudinary** (free tier) when `CLOUDINARY_*` env vars are set; the CDN URL is saved in MongoDB on banners/doctors. Without Cloudinary credentials, local `backend/uploads` is used as a fallback.
 
 Public visitors can browse and submit enquiries without logging in. Admin links are not shown in the public navigation.
 
@@ -98,4 +98,4 @@ git push -u origin main
 
 If Render gives the API a different hostname, update `frontend/src/environments/environment.prod.ts` (`apiOrigin`) and redeploy `clinic-web`.
 
-**Note:** On the free API plan, uploaded images live on an ephemeral disk and can be lost on redeploy. For lasting uploads, upgrade the API service and attach a persistent disk, or move media to object storage later.
+**Images:** Create a free [Cloudinary](https://cloudinary.com/) account, then set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` on `clinic-api` (and locally in `backend/.env`). Admin uploads then store permanent CDN URLs in MongoDB.

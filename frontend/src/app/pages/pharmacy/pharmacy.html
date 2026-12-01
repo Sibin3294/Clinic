@@ -1,0 +1,59 @@
+<header class="page-hero wrap">
+  <p class="kicker">{{ 'pharmacy.kicker' | t }}</p>
+  <h1>{{ 'pharmacy.title' | t }}</h1>
+  <p class="lede">{{ 'pharmacy.subtitle' | t }}</p>
+</header>
+
+@if (images().length) {
+  <section class="section wrap lab-media" appReveal>
+    @if (primaryImage(); as primary) {
+      <img
+        class="lightbox-trigger"
+        [src]="primary | mediaUrl"
+        [alt]="pharmacy()?.name || ('pharmacy.title' | t)"
+        (click)="openImage(0)"
+      />
+    }
+    @if (images().length > 1) {
+      <div class="lab-photo-thumbs" aria-label="More pharmacy photos">
+        @for (src of images(); track src; let i = $index) {
+          <button
+            type="button"
+            class="lab-photo-thumb"
+            [class.is-active]="i === 0"
+            (click)="openImage(i)"
+          >
+            <img [src]="src | mediaUrl" [alt]="(pharmacy()?.name || 'Pharmacy') + ' photo ' + (i + 1)" />
+          </button>
+        }
+      </div>
+    }
+  </section>
+}
+
+<section class="section wrap lab-lead" appReveal>
+  <p>{{ 'pharmacy.p1' | t }}</p>
+  <p>{{ 'pharmacy.p2' | t }}</p>
+</section>
+
+<section class="section wrap" appReveal>
+  <article class="lab-highlights">
+    <p class="kicker">{{ 'pharmacy.featuresKicker' | t }}</p>
+    <h2>{{ 'pharmacy.featuresTitle' | t }}</h2>
+    <ul>
+      @for (item of highlights; track item) {
+        <li>{{ item | t }}</li>
+      }
+    </ul>
+  </article>
+</section>
+
+<section class="section wrap lab-close" appReveal>
+  <p class="lab-hours">{{ 'pharmacy.hoursNote' | t }}</p>
+  <div class="lab-actions">
+    <a class="btn btn-dark" routerLink="/contact" [queryParams]="{ department: 'Pharmacy' }">
+      {{ 'pharmacy.enquire' | t }}
+    </a>
+    <a class="btn btn-light" routerLink="/services">{{ 'pharmacy.allServices' | t }}</a>
+  </div>
+</section>

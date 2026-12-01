@@ -6,6 +6,7 @@ const ml: Record<string, string> = {
   'nav.doctors': 'ഡോക്ടർമാർ',
   'nav.services': 'സേവനങ്ങൾ',
   'nav.laboratory': 'ലബോറട്ടറി',
+  'nav.pharmacy': 'ഫാർമസി',
   'nav.sadaram': 'സാദരം',
   'nav.gallery': 'ഗാലറി',
   'nav.contact': 'ബന്ധപ്പെടുക',
@@ -82,6 +83,14 @@ const ml: Record<string, string> = {
   'doctors.phoneLabel': 'അപ്പോയിന്റ്മെന്റ് ഫോൺ',
   'doctors.consults': 'പരിശോധന:',
   'doctors.request': 'ഈ ഡോക്ടറെ അഭ്യർത്ഥിക്കുക',
+  'doctors.viewProfile': 'പ്രൊഫൈൽ കാണുക',
+  'doctors.backToList': 'ഡോക്ടർമാരുടെ പട്ടിക',
+  'doctors.aboutTitle': 'വിവരണം',
+  'doctors.focusTitle': 'ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്ന മേഖലകൾ',
+  'doctors.scheduleTitle': 'കൺസൾട്ടേഷൻ വിവരങ്ങൾ',
+  'doctors.loading': 'ഡോക്ടർ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…',
+  'doctors.notFoundTitle': 'ഡോക്ടറെ കണ്ടെത്താനായില്ല',
+  'doctors.notFoundLede': 'ഈ പ്രൊഫൈൽ ലഭ്യമല്ല. ഡോക്ടർമാരുടെ പട്ടികയിലേക്ക് മടങ്ങുക.',
 
   'services.kicker': 'സേവനങ്ങൾ',
   'services.title': 'സമഗ്ര ആരോഗ്യപരിചരണം, ഒരേ മേൽക്കൂരയ്ക്ക് കീഴിൽ',
@@ -110,6 +119,23 @@ const ml: Record<string, string> = {
   'lab.hoursNote': 'ലബോറട്ടറി സേവനം: രാവിലെ 6:30 മുതൽ',
   'lab.enquire': 'ലബോറട്ടറിക്ക് എൻക്വയർ ചെയ്യുക',
   'lab.allServices': 'എല്ലാ സേവനങ്ങളും',
+
+  'pharmacy.kicker': 'ഫാർമസി',
+  'pharmacy.title': 'ഫാർമസി',
+  'pharmacy.subtitle': 'ക്ലിനിക്കിനോടനുബന്ധിച്ച് മരുന്ന് സേവനം',
+  'pharmacy.p1':
+    'ഡോക്ടർമാർ നിർദേശിക്കുന്ന മരുന്നുകൾ ലഭ്യമാക്കാൻ മിത്ര ക്ലിനിക്കിനോടനുബന്ധിച്ച് ഫാർമസി പ്രവർത്തിക്കുന്നു. കൺസൾട്ടേഷനു ശേഷം മരുന്നിനായി മറ്റൊരിടത്തേക്ക് പോകേണ്ടതില്ല.',
+  'pharmacy.p2':
+    'പ്രിസ്ക്രിപ്ഷൻ മരുന്നുകൾ ലഭ്യമാക്കുന്നതിനൊപ്പം, ഉപയോഗരീതിയെക്കുറിച്ചുള്ള അടിസ്ഥാന മാർഗനിർദേശവും നൽകുന്നു.',
+  'pharmacy.featuresKicker': 'ഫാർമസി',
+  'pharmacy.featuresTitle': 'ഞങ്ങളുടെ സേവനങ്ങൾ',
+  'pharmacy.h1': 'ക്ലിനിക്കിനോടനുബന്ധിച്ച് ഫാർമസി.',
+  'pharmacy.h2': 'പ്രിസ്ക്രിപ്ഷൻ മരുന്നുകൾ ലഭ്യം.',
+  'pharmacy.h3': 'മരുന്ന് ഉപയോഗ മാർഗനിർദേശം.',
+  'pharmacy.h4': 'ക്ലിനിക് സമയത്ത് സേവനം.',
+  'pharmacy.hoursNote': 'ഫാർമസി സേവനം: ക്ലിനിക് സമയം',
+  'pharmacy.enquire': 'ഫാർമസിക്ക് എൻക്വയർ ചെയ്യുക',
+  'pharmacy.allServices': 'എല്ലാ സേവനങ്ങളും',
 
   'contact.kicker': 'ബന്ധപ്പെടുക',
   'contact.title': 'നിങ്ങളുടെ ആരോഗ്യകാര്യങ്ങളിൽ ഞങ്ങൾ ഒപ്പമുണ്ട്...',
@@ -207,6 +233,12 @@ const ml: Record<string, string> = {
   'admin.banners': 'ബാനറുകൾ',
   'admin.doctors': 'ഡോക്ടർമാർ',
   'admin.services': 'സേവനങ്ങൾ',
+  'admin.labs': 'ലാബുകൾ',
+  'admin.pharmacy': 'ഫാർമസി',
+  'admin.labsTitle': 'ലാബുകൾ',
+  'admin.labsLede': 'ലാബ് ഉള്ളടക്കം ഇവിടെ നിയന്ത്രിക്കാം.',
+  'admin.pharmacyTitle': 'ഫാർമസി',
+  'admin.pharmacyLede': 'ഫാർമസി ഉള്ളടക്കം ഇവിടെ നിയന്ത്രിക്കാം.',
   'admin.clinic': 'ക്ലിനിക് പ്രൊഫൈൽ',
   'admin.enquiries': 'എൻക്വയറികൾ',
   'admin.viewSite': 'സൈറ്റ് കാണുക',
@@ -307,6 +339,7 @@ const en: Record<string, string> = {
   'nav.doctors': 'Doctors',
   'nav.services': 'Services',
   'nav.laboratory': 'Laboratory',
+  'nav.pharmacy': 'Pharmacy',
   'nav.sadaram': 'Sadaram',
   'nav.gallery': 'Gallery',
   'nav.contact': 'Contact',
@@ -383,6 +416,14 @@ const en: Record<string, string> = {
   'doctors.phoneLabel': 'Appointment phone',
   'doctors.consults': 'Consults',
   'doctors.request': 'Request this consultant',
+  'doctors.viewProfile': 'View profile',
+  'doctors.backToList': 'All doctors',
+  'doctors.aboutTitle': 'About',
+  'doctors.focusTitle': 'Focus areas',
+  'doctors.scheduleTitle': 'Consultation details',
+  'doctors.loading': 'Loading doctor profile…',
+  'doctors.notFoundTitle': 'Doctor not found',
+  'doctors.notFoundLede': 'This profile is unavailable. Return to the doctors list to continue.',
 
   'services.kicker': 'Services',
   'services.title': 'Complete healthcare under one roof',
@@ -411,6 +452,23 @@ const en: Record<string, string> = {
   'lab.hoursNote': 'Laboratory service: from 6:30 am',
   'lab.enquire': 'Enquire about the laboratory',
   'lab.allServices': 'All services',
+
+  'pharmacy.kicker': 'Pharmacy',
+  'pharmacy.title': 'Pharmacy',
+  'pharmacy.subtitle': 'On-site medicines after consultation',
+  'pharmacy.p1':
+    'Mithra Clinic has an on-site pharmacy so prescribed medicines are available without leaving the clinic after your consultation.',
+  'pharmacy.p2':
+    'Along with dispensing prescription medicines, we also provide basic guidance on how to take them.',
+  'pharmacy.featuresKicker': 'Pharmacy',
+  'pharmacy.featuresTitle': 'What we offer',
+  'pharmacy.h1': 'Pharmacy attached to the clinic.',
+  'pharmacy.h2': 'Prescription medicines available.',
+  'pharmacy.h3': 'Guidance on medicine use.',
+  'pharmacy.h4': 'Open during clinic hours.',
+  'pharmacy.hoursNote': 'Pharmacy service: during clinic hours',
+  'pharmacy.enquire': 'Enquire about the pharmacy',
+  'pharmacy.allServices': 'All services',
 
   'contact.kicker': 'Contact',
   'contact.title': 'We are with you in your health journey...',
@@ -508,6 +566,12 @@ const en: Record<string, string> = {
   'admin.banners': 'Banners',
   'admin.doctors': 'Doctors',
   'admin.services': 'Services',
+  'admin.labs': 'Labs',
+  'admin.pharmacy': 'Pharmacy',
+  'admin.labsTitle': 'Labs',
+  'admin.labsLede': 'Manage laboratory content here.',
+  'admin.pharmacyTitle': 'Pharmacy',
+  'admin.pharmacyLede': 'Manage pharmacy content here.',
   'admin.clinic': 'Clinic profile',
   'admin.enquiries': 'Enquiries',
   'admin.viewSite': 'View site',
@@ -606,5 +670,5 @@ const en: Record<string, string> = {
 export const UI: Record<Lang, Record<string, string>> = { ml, en };
 
 export function t(lang: Lang, key: string): string {
-  return UI[lang][key] ?? UI.ml[key] ?? key;
+  return UI[lang][key] ?? UI.en[key] ?? key;
 }
