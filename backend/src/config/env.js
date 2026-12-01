@@ -30,10 +30,11 @@ const env = {
   corsOrigins: parseCorsOrigins(process.env.CORS_ORIGIN),
   uploadsDir: process.env.UPLOADS_DIR || path.join(__dirname, '../../uploads'),
   cloudinary: {
-    cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
-    apiKey: process.env.CLOUDINARY_API_KEY || '',
-    apiSecret: process.env.CLOUDINARY_API_SECRET || '',
-    folder: process.env.CLOUDINARY_FOLDER || 'mithra-clinic',
+    // Trim — pasted Render values often include trailing spaces/newlines and break signatures.
+    cloudName: (process.env.CLOUDINARY_CLOUD_NAME || '').trim(),
+    apiKey: (process.env.CLOUDINARY_API_KEY || '').trim(),
+    apiSecret: (process.env.CLOUDINARY_API_SECRET || '').trim(),
+    folder: (process.env.CLOUDINARY_FOLDER || 'mithra-clinic').trim() || 'mithra-clinic',
   },
 };
 
